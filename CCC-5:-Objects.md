@@ -43,7 +43,7 @@ Robot robot_3{3}; // This is an alternative way of intializing a variable of cla
                   // ID = 3, prints 3
 ```
 
-#### More reading: [W3Schools](https://www.w3schools.com/cpp/cpp_constructors.asp), [Geeks4Geeks](https://www.geeksforgeeks.org/constructors-c/), [Microsoft Docs](https://docs.microsoft.com/en-us/cpp/cpp/constructors-cpp?view=msvc-170), and [The Cherno video](https://www.youtube.com/watch?v=FXhALMsHwEY&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=24)
+**More reading: [W3Schools](https://www.w3schools.com/cpp/cpp_constructors.asp), [Geeks4Geeks](https://www.geeksforgeeks.org/constructors-c/), [Microsoft Docs](https://docs.microsoft.com/en-us/cpp/cpp/constructors-cpp?view=msvc-170), and [The Cherno video](https://www.youtube.com/watch?v=FXhALMsHwEY&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=24)**
 
 ## Visibility and Accessibility
 
@@ -210,11 +210,12 @@ Demo::convert(3);
 demo_1.convert(3); // Same result as above
 ```
 
-#### More reading from [Microsoft Documentation](https://docs.microsoft.com/en-us/cpp/cpp/static-members-cpp?view=msvc-170) and a video from [The Cherno](https://www.youtube.com/watch?v=V-BFlMrBtqQ&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=22).
+**More reading from [Microsoft Documentation](https://docs.microsoft.com/en-us/cpp/cpp/static-members-cpp?view=msvc-170) and a video from [The Cherno](https://www.youtube.com/watch?v=V-BFlMrBtqQ&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=22).**
 
-### If you have extra time, I suggest learning about the concepts of inheritence, polymorphism, and abstract classes, but these are not required for writing robot code.
+**If you have extra time, I suggest learning about the concepts of inheritence, polymorphism, and abstract classes, but these are not required for writing robot code.**
 
-## If you are curious about learning more of anything, some great resources include: 
+## Extra Resources
+**If you are curious about learning more of anything, some great resources include: **
 
 - [GeeksForGeeks](https://www.geeksforgeeks.org/c-plus-plus/?ref=shm) (usually fairly understandable, but doesn't provide as much information)
 
@@ -230,7 +231,7 @@ demo_1.convert(3); // Same result as above
 
 - A quick google search usually returns multiple of the above, but if you search with a specific question or issues, you'll probably find plenty of solutions on Stack Overflow or Reddit
 
-#### For example, for the concepts I mentioned earlier:
+**For example, for the concepts I mentioned earlier:**
 
 - Inheritence: [W3Schools](https://www.w3schools.com/cpp/cpp_inheritance.asp/polymorphism) and [Geeks4Geeks](https://www.geeksforgeeks.org/inheritance-in-c/)
 
