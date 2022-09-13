@@ -1,6 +1,12 @@
+### What is a Robot?
+
 Let's start with the basics. A robot is a collection of hardware and electronics which interact in order to perform tasks. Programming is required to coordinate all of parts. The "brain" of the robot is the RoboRio, a small computer which connects up to all the electronics and runs the software which you see in this GitHub. It can connect over WiFi or USB to another computer in order to control the robot. 
 
+### Libraries
+
 Now, it would be very difficult to write software entirely from scratch to run on the RoboRio. As is the case in most software projects, common "libraries" are used which contain methods to connect with the operating system and the various electronics connected to the RoboRio. This collection is called WPILib. WPILib is available in both Java and C++ versions.
+
+### So, why?
 
 The RoboRio is not a very powerful computer, and has limted resources. As such, it is important to keep the software we write "light" and "efficent" so that the robot is always responsive (you want the robot to stop moving when you let go of the joystick).
 
