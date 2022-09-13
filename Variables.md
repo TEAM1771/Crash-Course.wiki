@@ -1,6 +1,4 @@
-# Variables
-	
-### Variables in programming languages are very similar to the X,Y, and Zs you use in your math class. The heart of any computer program is working with data. Variables can be used to hold data and allow it to be modified by the program (hence *variable*). Variables are usually stored in the memory of the computer, but we'll get into exceptions later. 
+Variables in programming languages are very similar to the X,Y, and Zs you use in your math class. The heart of any computer program is working with data. Variables can be used to hold data and allow it to be modified by the program (hence *variable*). Variables are usually stored in the memory of the computer, but we'll get into exceptions later. 
 
 ## Types of Variables
 
