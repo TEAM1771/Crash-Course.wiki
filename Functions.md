@@ -117,7 +117,7 @@ Another function which you might commonly use in writing practice code (this is 
 
 ## The standard library
 
-### A collection of features written to help save you time while writing code
+**A collection of features written to help save you time while writing code**
 
 Many functions and features are included in the `std` or **"standard"** library. This is an implementation of many common features to allow code to be compiled for different platforms (the process for storing text or output it is different on different computers and operating systems).
 
