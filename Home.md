@@ -9,4 +9,4 @@ Additional chapters may come in the future.
 
 The aim of this documentation is to provide anyone who wishes to contribute a great place to start and understand not just the WHAT, but also the WHY behind the code. If you do start contributing to the code base, try to follow the Edit Guidelines (located in the repo) as having consistent style makes the code easier to read for others.
 
-Don't hesitate to try something out and see if it works, nothing you do will ever ruin our code as we have g
+Don't hesitate to try something out and see if it works, nothing you do will ever ruin our code as we have git history!
