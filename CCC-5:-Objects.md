@@ -214,25 +214,6 @@ demo_1.convert(3); // Same result as above
 
 **If you have extra time, I suggest learning about the concepts of inheritence, polymorphism, and abstract classes, but these are not required for writing robot code.**
 
-# Extra Resources
-**If you are curious about learning more of anything, some great resources include: **
-
-- [GeeksForGeeks](https://www.geeksforgeeks.org/c-plus-plus/?ref=shm) (usually fairly understandable, but doesn't provide as much information)
-
-- [Cpp Reference](cppreference.com) (the real deal; can be a little overwhelming, but full of information)
-
-- [w3schools](https://www.w3schools.com/cpp/) (teaching-orientated site with lots of examples, but it doesn't have a lot of topics or information)
-
-- [Microsoft Documentation](docs.microsoft.com/en-us/cpp/cpp) (a good blend of information, but isn't too difficult to understand)
-
-- You can also look for videos if you prefer to learn from that kind of resource. We highly recommend the [C++ playlist](https://www.youtube.com/playlist?list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb) from "The Cherno" on YouTube.
-
-- We also have some additional resources on #programming in the team's slack
-
-- A quick google search usually returns multiple of the above, but if you search with a specific question or issues, you'll probably find plenty of solutions on Stack Overflow or Reddit
-
-**For example, for the concepts I mentioned earlier:**
-
 - Inheritence: [W3Schools](https://www.w3schools.com/cpp/cpp_inheritance.asp/polymorphism) and [Geeks4Geeks](https://www.geeksforgeeks.org/inheritance-in-c/)
 
 - Polymorphism: [W3Schools](https://www.w3schools.com/cpp/cpp_polymorphism.asp) and [Geeks4Geeks](https://www.geeksforgeeks.org/polymorphism-in-c/)
