@@ -1,4 +1,4 @@
-# What is scope?
+## What is scope?
 Scope refers to the where a variable can be seen and used
 
 In other words, it means that some variables and functions can only be "seen" and accessed from certain parts of the code. This is best seen with examples.
@@ -34,7 +34,7 @@ So now you have learned "global," "local," and "statement" scope (you don't need
 
 ## Namespaces
 
-### We can also use scopes to our advantage to keep code more organized and avoid confusion.
+**We can also use scopes to our advantage to keep code more organized and avoid confusion.**
 
 On common issue with global scope comes into play when we begin to work with multiple files (more on this in lesson 8 - Headers). Let's say we write a variable:
 
