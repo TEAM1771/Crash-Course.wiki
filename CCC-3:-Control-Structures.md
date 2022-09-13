@@ -24,7 +24,7 @@ int main()
 }
 ```
 
-### You can think of control flow as a laser pointer which follows the lines of codes and runs each one in order. As stated before, control structures allow us to change control flow.
+**You can think of control flow as a laser pointer which follows the lines of codes and runs each one in order. As stated before, control structures allow us to change control flow.**
 
 ## IF
 The most recognizable control structure starts with the control statement `if`. The idea is simple, if an inputted boolean is `true` (or 1), control flow moves inside of the control structure. Otherwise, control flow passes over it.
