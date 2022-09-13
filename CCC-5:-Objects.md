@@ -214,7 +214,7 @@ demo_1.convert(3); // Same result as above
 
 **If you have extra time, I suggest learning about the concepts of inheritence, polymorphism, and abstract classes, but these are not required for writing robot code.**
 
-## Extra Resources
+# Extra Resources
 **If you are curious about learning more of anything, some great resources include: **
 
 - [GeeksForGeeks](https://www.geeksforgeeks.org/c-plus-plus/?ref=shm) (usually fairly understandable, but doesn't provide as much information)
