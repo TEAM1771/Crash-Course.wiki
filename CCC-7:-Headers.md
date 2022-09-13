@@ -160,7 +160,7 @@ You may have noticed the statement `#pragma once` in the Intake.hpp file. Rememb
 
 Let's say you have multiple header files that each have function(s) that have a parameter or return type that is a unit from the WPILIB library (units::degree_t, units::meters_per_second_t, etc.). Each of those header files would need to include that unit class from the WPILIB library by utilizing `#include`. This happens all the time in our code base. Now, if you were to include those header files in one .cpp file, compilation would fail, as the unit would be declared more than once. 
 
-#### To solve this, the `#pragma once` statement checks to see if that particular .hpp file has been included already.
+**To solve this, the `#pragma once` statement checks to see if that particular .hpp file has been included already.**
 
 ## Variables in header files
 
