@@ -11,3 +11,7 @@
 ## Vector
 
 ## Casting
+
+### C-style casts (avoid)
+
+### Static casts
