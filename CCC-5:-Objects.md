@@ -212,9 +212,9 @@ demo_1.convert(3); // Same result as above
 
 **More reading from [Microsoft Documentation](https://docs.microsoft.com/en-us/cpp/cpp/static-members-cpp?view=msvc-170) and a video from [The Cherno](https://www.youtube.com/watch?v=V-BFlMrBtqQ&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=22).**
 
-**If you have extra time, I suggest learning about the concepts of inheritence, polymorphism, and abstract classes, but these are not required for writing robot code.**
+**If you have extra time, I suggest learning about the concepts of inheritance, polymorphism, and abstract classes, but these are not required for writing robot code.**
 
-- Inheritence: [W3Schools](https://www.w3schools.com/cpp/cpp_inheritance.asp/polymorphism) and [Geeks4Geeks](https://www.geeksforgeeks.org/inheritance-in-c/)
+- Inheritance: [W3Schools](https://www.w3schools.com/cpp/cpp_inheritance.asp/polymorphism) and [Geeks4Geeks](https://www.geeksforgeeks.org/inheritance-in-c/)
 
 - Polymorphism: [W3Schools](https://www.w3schools.com/cpp/cpp_polymorphism.asp) and [Geeks4Geeks](https://www.geeksforgeeks.org/polymorphism-in-c/)
 
