@@ -1,4 +1,4 @@
-### Scope referes to the where a variable can be seen and used
+###$ Scope referes to the where a variable can be seen and used
 
 In other words, it means that some variables and functions can only be "seen" and accessed from certain parts of the code. This is best seen with examples.
 
