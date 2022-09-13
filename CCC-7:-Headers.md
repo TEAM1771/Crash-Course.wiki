@@ -7,7 +7,7 @@ To accomplish this, you can write multiple ".cpp" files that can compile seperat
 During the build process, the compiler turns each ".cpp" file (aka a "translation unit") into a ".o" (object) file. Following that, the linker links the .o files, finding functions (and even variables, but we won't get into that now) that exist in one object file and allowing them to be used in other files. However, there is one major problem: compiling happens before linking. This means that the compiler has no clue which functions exist in other files. To fix this, you must include the **"declaration"** of each function in each ".cpp" file. As a reminder, the declaration of a function is the return type, the name, and the parameters, but not the logic inside brackets.
 
 
-### File Drive.cpp:
+**File Drive.cpp:**
 
 ```
 Robot robot{2};
@@ -18,7 +18,7 @@ void driveRobot(int speed_percentage)
 }
 ```
 
-### File Main.cpp:
+**File Main.cpp:**
 
 ```
 
@@ -37,9 +37,9 @@ Now let's say you have 10 files in your program, and each of those files needs t
 
 We have already mentioned the `#include` statement when discussing the standard library. `#include` is just a fancy way of saying "copy-and-paste" the contents of this header file into here." `#include` is actually a preprocessor statement, which means it is run before the compiler. This allows you to store function declarations inside a header file, and then include the header file wherever you need to use that function.
 
-### Following the example from earlier, it can be re-written as:
+**Following the example from earlier, it can be re-written as:**
 
-#### Drive.cpp:
+**Drive.cpp:**
 ```
 Robot robot{2}; // Assuming Robot is a class somewhere in this file
 
@@ -49,12 +49,12 @@ void driveRobot(int speed_percentage)
 }
 ```
 
-#### Drive.hpp:
+**Drive.hpp:**
 ```
 void driveRobot(int speed_percentage);
 ```
 
-#### Main.hpp:
+**Main.hpp:**
 
 ```
 #include "Drive.hpp" // Copy-pastes Drive.hpp into here
@@ -65,9 +65,9 @@ int main()
 }
 ```
 
-### Here is an example of the Intake.hpp and Intake.cpp files from our codebase
+**Here is an example of the Intake.hpp and Intake.cpp files from our codebase**
 
-#### Intake.hpp:
+**Intake.hpp:**
 ```
 #pragma once
 #include "Buttons.hpp"
@@ -90,7 +90,7 @@ namespace Intake
 }
 ```
 
-#### Intake.cpp:
+**Intake.cpp:**
 ```
 #include "Intake.hpp" // This must be included so that Intake.cpp is aware of the namespace Intake and its contents
 #include "SparkMax1771.hpp" // This contains the SparkMax1771 class used later
@@ -152,7 +152,7 @@ As you can see, public functions (to be accessed from outside the Intake.cpp fil
 
 Inside "Intake.cpp", function declarations must be written as "Intake::" followed by the function name.
 
-#### If we wanted to use any of the functions in the Intake namespace, we could simply use #include "Intake.hpp"
+**If we wanted to use any of the functions in the Intake namespace, we could simply use #include "Intake.hpp"**
 
 ## #pragma once
 
@@ -166,7 +166,7 @@ Let's say you have multiple header files that each have function(s) that have a 
 
 Variables can also be written in header files, so that they can be accessed in multiple files. This is useful if you have a constant that needs to be utilized by different functions (i.e. the max speed of the robot, the location of the robot's wheels, etc.). 
 
-### Here's an example from Drivetrain.hpp
+**Here's an example from Drivetrain.hpp**
 
 ```
 // Absolute max module speed
@@ -219,4 +219,4 @@ Normally, variables included into multiple C++ files with the same name would ca
 
 - `constexpr` variables are by default "inlined" into where they are used (the compiler replaces where the variable is being used with the actual value of the variable)
 
-### For more resources on headers, check out [this awesome video](https://www.youtube.com/watch?v=9RJTQmK0YPI&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=10), [Microsoft Docs](https://docs.microsoft.com/en-us/cpp/cpp/header-files-cpp?view=msvc-170), or [Geeks4Geeks](https://www.geeksforgeeks.org/header-files-in-c-cpp-and-its-uses/)
+**For more resources on headers, check out [this awesome video](https://www.youtube.com/watch?v=9RJTQmK0YPI&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=10), [Microsoft Docs](https://docs.microsoft.com/en-us/cpp/cpp/header-files-cpp?view=msvc-170), or [Geeks4Geeks](https://www.geeksforgeeks.org/header-files-in-c-cpp-and-its-uses/)**
