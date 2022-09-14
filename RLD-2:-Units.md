@@ -59,6 +59,7 @@ One more awesome thing about the WPILib library is being able to convert between
 In addition, you can set variables of different types equal to each other.
 
 `units::meters_per_second_t MAX_SPEED = 2_mps;`
+
 `units::feet_per_second_t HALF_SPEED = MAX_SPEED / 2;` // Automatically converts to feet per second
 
 #### Getting the raw value
@@ -68,8 +69,10 @@ Now the units library is great, but unfortunately it doesn't fit very well when 
 The easiest way to do this is with a function included in all unit classes: `.value()`. This function returns the raw value contained inside the variable.
 
 `units::meters_per_second_t MAX_SPEED = 2_mps;`
+
 `MAX_SPEED.value();` // Returns 2
 
 `units::radian_t angle = 30_deg;`
+
 `angle.value();` // Returns PI/6
 
