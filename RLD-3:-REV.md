@@ -2,8 +2,6 @@
 
 ### SparkMax
 
-#### How to use it:
-
 #### Making a SparkMax variable
 
 #### Customizing settings
