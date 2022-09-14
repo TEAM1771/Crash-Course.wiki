@@ -3,6 +3,7 @@ TimedRobot refers to the format of robot code we use. It is a template provided 
 
 ## How does it work?
 Each ...Init() function runs at the beginning of the mode stated in "..."
+
 Each ...Periodic() function runs after the corresponding ...Init() function finishes, every 20ms, as long as that mode is running
 
 ### RobotInit()
