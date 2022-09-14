@@ -1,11 +1,11 @@
-## The REV Library
+# The REV Library
 
-### SparkMax
+## SparkMax
 
-#### Making a SparkMax variable
+### Making a SparkMax variable
 
-#### Customizing settings
+### Customizing settings
 
-#### Driving a SparkMax
+### Driving a SparkMax
 
-#### Advanced Functionality
+### Advanced Functionality
