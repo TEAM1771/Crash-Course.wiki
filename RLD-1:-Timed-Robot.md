@@ -1,5 +1,5 @@
 ## What is it?
-TimedRobot refers to the format of robot code we use. It is a template provided by WPILib to simplify the way we write code. When you use the TimedRobot template, you are given a class named "Robot." This class contains everything to communicate with the physical robot with private functions running behind the scenes. The only functions you have to worry about are the ones located below. These functions are provided in Robot.cpp as blank functions, so you are free to fill them with anything.
+TimedRobot refers to the format of robot code we use. It is a template provided by WPILib to simplify the way we write code. When you use the TimedRobot template, you are given a class named "Robot" in a file named "Robot.h" (this can be renamed to .hpp if you want to clarify that it is C++ header file). This class contains everything to communicate with the physical robot with private functions running behind the scenes. The only functions you have to worry about are the ones located below. These functions are overloaded in "Robot.h" and provided in "Robot.cpp" as blank functions, so you are free to fill them with anything.
 
 ## How does it work?
 Each ...Init() function runs at the beginning of the mode stated in "..."
