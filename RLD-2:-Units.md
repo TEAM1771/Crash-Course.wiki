@@ -29,15 +29,15 @@ Here are some additional examples:
 Finally, you need to set a value for your variable. This step is tricky because you can't just set the variable equal to an `int` or `double`; you have to explicitly declare that you are providing that unit for your variable. There are 3 ways to do this: using the class constructor, using implicit construction (brackets), or using unit literals.
 
 For our previous of example of `units::degree_t`:
-* `units::degree_t var_1 = units::degree_t(30);` // This utilizes the constructor to make a `degree_t` from the `int` of `30`
-* `units::degree_t var_2{30};` // This is equivalent to the line above but utilizes implicit construction.
-* `units::degree_t = 30_deg;` // This is using unit literals.
+1. `units::degree_t var_1 = units::degree_t(30);` // This utilizes the constructor to make a `degree_t` from the `int` of `30`
+2. `units::degree_t var_2{30};` // This is equivalent to the line above but utilizes implicit construction.
+3. `units::degree_t = 30_deg;` // This is using unit literals.
 
-The first 2 methods should hopefully look familiar from our lesson on objects. 
+The first 2 methods should hopefully look familiar from our lesson on objects, while #3 is explained below.
 
 #### Unit literals
 
-The last solution is another thing that WPILib includes to make our life easier. Each "units" library comes with "literals" to help us write units that are easier to read.
+Unit literals are yet another thing that WPILib includes to make our life easier. Each "units" library comes with "literals" to help us write units that are easier to read.
 
 * _mps = meters_per_second
 * _mps_sq = meters_per_second_squared
