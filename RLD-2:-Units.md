@@ -64,7 +64,7 @@ In addition, you can set variables of different types equal to each other.
 
 #### Getting the raw value
 
-Now the units library is great, but unfortunately it doesn't fit very well when working with other libraries, include other FRC libraries or the C++ standard library. For these cases, you have to convert the variable back to an integer or double.
+Now the units library is great, but unfortunately it doesn't fit very well when working with other libraries, like other FRC libraries or the C++ standard library. For these cases, you have to convert the variable back to an integer or double.
 
 The easiest way to do this is with a function included in all unit classes: `.value()`. This function returns the raw value contained inside the variable.
 
