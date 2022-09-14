@@ -1,6 +1,8 @@
 ## The REV Library
 
-### How to use it:
+### SparkMax
+
+#### How to use it:
 
 #### Making a SparkMax variable
 
