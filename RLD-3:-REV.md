@@ -1,6 +1,6 @@
 # The REV Library
 
-REV is a popular vendor that makes lots of parts for FRC. In addition to mechanical parts, they manufacture electronics, including motors and motor controllers. The REV library allows us to configure and control these motor controllers (called SparkMaxes) through robot code.
+REV is a popular vendor that makes lots of parts for FRC. In addition to mechanical parts, they manufacture electronics, including motors and motor controllers. The REV library allows us to communicate with, configure, and control these motor controllers (called SparkMaxes) through robot code.
 
 ## SparkMax
 
