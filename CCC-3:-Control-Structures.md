@@ -115,4 +115,4 @@ More resources on if/else: [The Cherno video](https://www.youtube.com/watch?v=qE
 
 ## WHILE
 
-More resources on for/while: [The Cherno video](https://www.
+More resources on for/while: [The Cherno video](https://www.youtube.com/watch?v=_1AwR-un4Hk&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=14)
