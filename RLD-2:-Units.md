@@ -50,7 +50,7 @@ Unit literals are yet another thing that WPILib includes to make our life easier
 * _s = second
 * _ms = millisecond
 
-The list goes on and on, but you get the point.
+The list goes on and on, but you get the point. Just plop these onto the end of a number (int or double), and you are good to go!
 
 #### Unit conversion
 
