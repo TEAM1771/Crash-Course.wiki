@@ -21,8 +21,8 @@ Next, you need to find the proper class for the unit you're looking for. To star
 
 Here are some additional examples.
 
-units::meters_per_second_t
-units::radians_per_second_t
+* units::meters_per_second_t
+* units::radians_per_second_t
 
 #### Initialize your variable
 
