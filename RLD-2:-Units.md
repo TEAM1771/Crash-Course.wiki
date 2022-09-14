@@ -54,7 +54,7 @@ The list goes on and on, but you get the point. Just plop these onto the end of 
 
 #### Unit conversion
 
-One more awesome thing about the WPILib library is being able to convert between variables of similar type. For example, you could do `units::radian_t = 30_deg`, or `units::meter_t = 5_f`.
+One more awesome thing about the WPILib library is being able to convert between variables of similar type. For example, you could do `units::radian_t = 30_deg`, or `units::meter_t = 5_ft`.
 
 In addition, you can set variables of different types equal to each other.
 
