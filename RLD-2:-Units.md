@@ -1,10 +1,10 @@
-## The Units Library
+# The Units Library
 
 I mentioned earlier the usefulness of the **units** library in WPILib. It allows us to clarify the unit we are using in our variables and even handles conversions between types automatically. 
 
-### How to use the library
+## How to use the library
 
-#### Include the library
+### Include the library
 
 To use a unit variable in your code, you must first include the specific units:: library, depending on which kind of units you need.
 
@@ -15,7 +15,7 @@ Some additional examples:
 * velocity.h
 * time.h
 
-#### Use the right class
+### Use the right class
 
 Next, you need to find the proper class for the unit you're looking for. To start, type `units::` because all the units are located inside the "units" namespace. Then, try typing the name of your unit. For example, for degree, you might type `units::degree`. At this point, VSCode should automatically come up with options to select from (if it doesn't, try building the code first): select the option that ends in `_t`. For our example, you would select units::degree_t.
 
@@ -24,7 +24,7 @@ Here are some additional examples:
 * units::meters_per_second_t
 * units::radians_per_second_t
 
-#### Initialize your variable
+### Initialize your variable
 
 Finally, you need to set a value for your variable. This step is tricky because you can't just set the variable equal to an `int` or `double`; you have to explicitly declare that you are providing that unit for your variable. There are 3 ways to do this: using the class constructor, using implicit construction (brackets), or using unit literals.
 
@@ -35,7 +35,7 @@ For our previous of example of `units::degree_t`:
 
 The first 2 methods should hopefully look familiar from our lesson on objects, while #3 is explained below.
 
-#### Unit literals
+### Unit literals
 
 Unit literals are yet another thing that WPILib includes to make our life easier. Each "units" library comes with "literals" to help us write units that are easier to read.
 
@@ -62,7 +62,7 @@ In addition, you can set variables of different types equal to each other.
 
 `units::feet_per_second_t HALF_SPEED = MAX_SPEED / 2;` // Automatically converts to feet per second
 
-#### Getting the raw value
+### Getting the raw value
 
 Now the units library is great, but unfortunately it doesn't fit very well when working with other libraries, like other FRC libraries or the C++ standard library. For these cases, you have to convert the variable back to an integer or double.
 
