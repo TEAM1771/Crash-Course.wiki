@@ -19,7 +19,7 @@ Some additional examples:
 
 Next, you need to find the proper class for the unit you're looking for. To start, type `units::` because all the units are located inside the "units" namespace. Then, try typing the name of your unit. For example, for degree, you might type `units::degree`. At this point, VSCode should automatically come up with options to select from (if it doesn't, try building the code first): select the option that ends in `_t`. For our example, you would select units::degree_t.
 
-Here are some additional examples.
+Here are some additional examples:
 
 * units::meters_per_second_t
 * units::radians_per_second_t
