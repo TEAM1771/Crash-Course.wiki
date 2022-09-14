@@ -12,15 +12,15 @@ void increment()
 
 int main()
 {
-    print(a); // This runs first and prints 0
+    std::cout << a; // This runs first and prints 0
 
     a += 3; // This runs 2nd
 
-    print(a); // 3rd (this prints 3)
+    std::cout << a; // 3rd (this prints 3)
 
     increment() // 4th, which jumps up to the increment function
 
-    print(a); // And finally this runs 6th (and prints 4)
+    std::cout << a; // And finally this runs 6th (and prints 4)
 }
 ```
 
@@ -34,7 +34,7 @@ void check(bool z)
 {
     if(z)
     {
-        print("Yes");
+        std::cout << "Yes";
     }
 }
 int main()
@@ -54,9 +54,9 @@ The `if` control statement can be paired with `else`. `else` defines an alternat
 void check(bool z)
 {
     if(z)
-        print("Yes"); // The bracets are not required if only one line follows the control statement
+        std::cout << "Yes"; // The bracets are not required if only one line follows the control statement
     else
-        print("No")
+        std::cout << "No";
 }
 
 int main()
@@ -84,9 +84,9 @@ std::string typeOfNumber(int num)
 
 int main()
 {
-    print(typeOfNumber(3)); // Odd
-    print(typeOfNumber(0)); // Neither
-    print(typeOfNumber(-2)); // Even
+    std::cout << typeOfNumber(3); // "Odd"
+    std::cout << typeOfNumber(0); // "Neither"
+    std::cout << typeOfNumber(-2); // "Even"
 }
 ```
 
@@ -103,9 +103,9 @@ std::string typeOfNumber(int num)
 
 int main()
 {
-    print(typeOfNumber(3)); // Odd
-    print(typeOfNumber(0)); // Neither
-    print(typeOfNumber(-2)); // Even
+    std::cout << typeOfNumber(3); // "Odd"
+    std::cout << typeOfNumber(0); // "Neither"
+    std::cout << typeOfNumber(-2); // "Even"
 }
 ```
 
@@ -113,6 +113,29 @@ More resources on if/else: [The Cherno video](https://www.youtube.com/watch?v=qE
 
 ## FOR
 
+Another common control statement is "for". "for" is great for looping code a set number of times. for loops work by making an "iterator" (a variable that "iterates"), iterating that variable (adding 1 to it) each time the loop runs, and then checking if a condition is met. All of this happens inside the () after the word "for". As long as the condition is met, the code inside the {} of a "for" loop is run.
+
+```
+for(int i = 0; i++; i < 3)
+{
+    std::cout << i;
+}
+```
+
+The example above would output 0, 1, and then 2. The variable "i" is the iterator, and each time the loop runs, it iterates "i" by adding 1 to it, but then checks to see if "i" is still < 3. When it doesn't pass the condition (i becomes 3), the code stops looping, and control flow resumes after the for loop.
+
 ## WHILE
 
-More resources on for/while: [The Cherno video](https://www.youtube.com/watch?v=_1AwR-un4Hk&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=14)
+"while" loops are similar to "for" loops because they loop code "as long as" (aka "while") a condition is met. The only difference between while and for loops is that while loops do not include an iterator, however, you can implement one yourself if you like:
+
+```
+int i = 0;
+while(i < 3)
+{
+    std::cout << i++;
+}
+```
+
+This example code would have the same result as above. At first, while loops seem like a worse version of for loops. However, while loops are useful in other cases where for loops don't make sense. For example, if you want to run code for as long as button is pressed down, you could use `while(BUTTON_PRESSED){}`. You could also run a while loop for a certain number of seconds by checking if the time has exceeded the limit: `while(current_time < 30_s)`.
+
+More resources on for/while: [The Cherno video](https://www.youtube.com/watch?v=_1AwR-un4Hk&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=14) and W3Schools ([while](https://www.w3schools.com/cpp/cpp_while_loop.asp) and [for](https://www.w3schools.com/cpp/cpp_for_loop.asp)).
