@@ -26,10 +26,10 @@ The constructor takes in an `int` for the CAN ID of the SparkMax (this is the "a
 
 `rev::CANSparkMaxLowLevel::MotorType` may look scary, but it is actually very easy to figure out. You can simply paste that from the constructors function definition (this appears when you start typing `rev::CANSparkMax spark_max = rev::CANSparkMax()` and hover your cursor inside the parentheses), and after that you can press "ctrl" + "t" to see what options are given (in this case, kBrushed and kBrushless). This happens a lot when using vendor libraries like REV and CTRE. 
 
-**Here's a GIF for a demonstration**
+**Here's a GIF for demonstration**
 ![](https://github.com/TEAM1771/Crash-Course/blob/master/resources/rev-cansparkmax-contruction.gif)
 
-This information can also be found on the [REVLib API docs](https://codedocs.revrobotics.com/cpp/classrev_1_1_c_a_n_spark_max.html#ab35508fc2e0cdb68ae1313b64088cfc7)
+This kind of information can also be found on the [REVLib API docs](https://codedocs.revrobotics.com/cpp/classrev_1_1_c_a_n_spark_max.html#ab35508fc2e0cdb68ae1313b64088cfc7)
 
 ```
 rev::CANSparkMax upper = rev::CANSparkMax(6, rev::CANSparkMaxLowLevel::MotorType::kBrushed);
