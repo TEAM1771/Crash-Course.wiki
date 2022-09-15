@@ -1,12 +1,28 @@
 # The REV Library
 
-REV is a popular vendor that makes lots of parts for FRC. In addition to mechanical parts, they manufacture electronics, including motors and motor controllers. The REV library allows us to communicate with, configure, and control these motor controllers (called SparkMaxes) through robot code.
+REV is a popular vendor that makes lots of parts for FRC. In addition to mechanical parts, they manufacture electronics, including motors and motor controllers. The REV library allows us to communicate with, configure, and control these motor controllers (called SparkMaxs) through robot code.
+
+## Including REVLib
+
+To include REVLib in a file, use `#include <rev/`, followed by the header file that contains the part of the library that you wish to use.
 
 ## SparkMax
 
 REV's SparkMax is a motor controller, which basically means it controls how much power to provide to the motor. In addition, it takes encoder (sensor) values from the motor and sends them to the RoboRio. This allows us to see the speed, position, temperature, etc. of the motor.
 
-### Making a SparkMax variable
+### Including the CANSparkMax library
+
+To use SparkMaxs in your code, make sure to use `#include <rev/CANSparkMax.h>`
+
+Everything to do with REV is in the "rev::" namespace.
+
+### Making a SparkMax instance
+
+To make a SparkMax variable (instance of the rev::CANSparkMax class), use the constructor. The constructor takes in an `int` for the CAN ID of the SparkMax (this is the "address" of the motor controller on the robot's network), and then a `MotorType` to know if the motor is brushed or brushless (two different motor technology; most motors are brushless nowadays). The easiest way to figure out something like this by yourself is to simply hover over things in VSCode (or press "ctrl" + "t") because it will give suggestions from the REVLib documentation. `rev::CANSparkMaxLowLevel::MotorType` may look scary, but it is actually very easy to figure out, as you can simply paste that from the constructors function definition (this appears when you start typing `rev::CANSparkMax spark_max = rev::CANSparkMax(`), and after that you can press "ctrl" + "t" to see what options are given (in this case, kBrushed and kBrushless). 
+
+```
+rev::CANSparkMax upper{8, rev::CANSparkMaxLowLevel::MotorType::kBrushless};
+```
 
 ### Customizing settings
 
