@@ -22,7 +22,7 @@ To make a SparkMax variable (instance of the rev::CANSparkMax class), use the co
 
 The constructor takes in an `int` for the CAN ID of the SparkMax (this is the "address" of the motor controller on the robot's network), and then a `MotorType` to know if the motor is brushed or brushless (two different motor technology; most motors are brushless nowadays). 
 
-The easiest way to figure out something like this by yourself is to simply hover over things in VSCode (or press "ctrl" + "t") because it will give suggestions from the REVLib documentation. 
+**The easiest way to figure out something like this by yourself is to simply hover over things in VSCode (or press "ctrl" + "t") because it will give suggestions from the REVLib documentation.**
 
 `rev::CANSparkMaxLowLevel::MotorType` may look scary, but it is actually very easy to figure out, as you can simply paste that from the constructors function definition (this appears when you start typing `rev::CANSparkMax spark_max = rev::CANSparkMax()` and hover your cursor inside the parentheses), and after that you can press "ctrl" + "t" to see what options are given (in this case, kBrushed and kBrushless). 
 
