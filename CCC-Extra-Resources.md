@@ -8,8 +8,12 @@
 
 - [Microsoft Documentation](docs.microsoft.com/en-us/cpp/cpp) (a good blend of information, but isn't too difficult to understand)
 
-- You can also look for videos if you prefer to learn from that kind of resource. We highly recommend the [C++ playlist](https://www.youtube.com/playlist?list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb) from "The Cherno" on YouTube.
-
-- We also have some additional resources on #programming in the team's slack
-
 - A quick google search usually returns multiple of the above, but if you search with a specific question or issues, you'll probably find plenty of solutions on Stack Overflow or Reddit
+
+- You can also look for videos if you prefer to learn from that kind of resource. We highly recommend the [C++ playlist](https://www.youtube.com/playlist?list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb) from "The Cherno" on YouTube.  The series is quite long, so choose the tutorials that are most relevant, such as those on variables, functions, loops, control flow, pointers, etc (you can skip tutorials about Visual Studio unless you want to set that up to practice C++ on your own time).
+
+**If you find the "crash course" style isn't working for you, we highly recommend that YouTube series, but you can also check out:**
+
+- [Sololearn](https://www.sololearn.com/learning/1051): Perfect for those who like short lessons and assignments given
+
+- [Codecademy](https://www.codecademy.com/catalog/language/c-plus-plus): Less detailed than Sololearn, only recommended for those who are very time-constrained and only want to learn the basics
