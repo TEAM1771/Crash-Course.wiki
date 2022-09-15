@@ -42,6 +42,6 @@ rev::CANSparkMax upper{8, rev::CANSparkMaxLowLevel::MotorType::kBrushless};
 
 Just like WPILib, REV has 2 libraries.
 
-- The [main documentation](https://docs.revrobotics.com/sparkmax/) is a very detailed resource with step-by-step instructions and lots of information regarding every aspect of utilizing a SparkMax in code.
+- The [main documentation](https://docs.revrobotics.com/sparkmax/) is a very detailed resource explaining SparkMaxs and utilizing them with REV Client (a GUI app for tuning/testing REV stuff), but doesn't really go into using SparkMaxs in code.
 
 - REV also has [API documentation](https://codedocs.revrobotics.com/cpp/namespacerev.html) that you can access in WPILib by hovering over things from REV's library, such as function arguments. This is great to see what each function does, as not everything is covered in the main documentation.
