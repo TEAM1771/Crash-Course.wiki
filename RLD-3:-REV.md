@@ -38,9 +38,19 @@ rev::CANSparkMax upper{8, rev::CANSparkMaxLowLevel::MotorType::kBrushless};
 
 ### Customizing settings
 
-### Driving a SparkMax
+WIP
+
+### Running a SparkMax's motor
+
+The simplest way to actually run a motor hooked up to a SparkMax is using the .Set() function. This is a WPILib function that is implemented across all motor controllers. 
+
+The idea is very simple: the function takes in an `int` value between `-1` and `1`, with `-1` being -100% speed and `1` being 100% speed.
+
+![](https://github.com/TEAM1771/Crash-Course/blob/master/resources/rev-cansparkmax-set-func.gif)
 
 ### Advanced Functionality
+
+WIP
 
 ## Documentation
 
