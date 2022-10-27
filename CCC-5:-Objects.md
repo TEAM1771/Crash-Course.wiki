@@ -51,7 +51,7 @@ By default, any variables or functions declared in a class are **private**. This
 
 For structures, it is the other way around: everything is **public** by default, and you must use `private: ` to hide a variable or function. 
 
-Because of this dfference, structures are usually used as a way of holding many public variables, while classes are typically used more often when logic and hidden variables are involved. However, both can be used interchangably. For the purposes of this guide, I will only refer to classes from now on, but know that everything also applies to structures.
+Because of this difference, structures are usually used as a way of holding many public variables, while classes are typically used more often when logic and hidden variables are involved. However, both can be used interchangeably. Everything that follows in this guide applies to both classes and structs.
 
 Class functions and variables can be accessed by using the name of an **instance** of a class, followed by a `.` and the name of the variable or function.
 
@@ -212,7 +212,7 @@ demo_1.convert(3); // Same result as above
 
 **More reading from [Microsoft Documentation](https://docs.microsoft.com/en-us/cpp/cpp/static-members-cpp?view=msvc-170) and a video from [The Cherno](https://www.youtube.com/watch?v=V-BFlMrBtqQ&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=22).**
 
-## Inheritance, Polymorphism, and Abstract classes
+## Inheritance, Polymorphism, and Abstract objects
 **If you have extra time, I suggest learning about the concepts of inheritance, polymorphism, and abstract classes, but these are not required for writing robot code.**
 
 - Inheritance: [W3Schools](https://www.w3schools.com/cpp/cpp_inheritance.asp/polymorphism) and [Geeks4Geeks](https://www.geeksforgeeks.org/inheritance-in-c/)
