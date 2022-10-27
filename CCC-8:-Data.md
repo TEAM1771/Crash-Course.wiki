@@ -1,6 +1,55 @@
 ## Structs
 
-### Structured bindings
+We already briefly discussed structures in lesson 5: Objects, but I thought now would be a good time to bring back that idea and explore it a bit further. Why and when do programmers use structs? Probably the most frequent use-case is returning multiple variables. For example, let me show you a function we use as part of aiming:
+
+```
+rejectState targetRejectState()
+{
+    bool reject;
+    bool reverse;
+
+    // Logic
+    ...
+
+    return {reject, reverse};
+}
+```
+
+This function analyzes the color of balls passing through our hopcore/elevator into the shooter. If it notices the color of a ball is wrong, reject (purposefully miss our shot) becomes true, and after the ball is shot out (rejected), if the next ball is the right color (we don't want to reject it), reverse becomes true for about 0.25 seconds. This asks us to reverse the hopcore for 0.25 seconds in order to allow enough time for the turret to aim back onto the target (it gains the turret .5 seconds in total, since the ball has to go back up the elevator). Rather than having two functions trying to deal separately with rejection and reversal, it made much more sense to combine them as their logic is intertwined. However, it is not a good idea to handle rejection and reversal by the function, since at some points we want to ignore one or both of them. Instead, we want to return both as booleans, but we can't return 2 variables. In comes structs! Since each instance of a struct is only one variable but can contain multiple variables, we can use this to return both booleans. In this case, rejectState is a struct defined as:
+
+```
+struct rejectState
+{
+    bool reject;
+    bool reverse;
+};
+```
+
+Now, what happens when we try to use the targetRejectState() function? Sure, we could store the result as an instance of rejectState and then get the specific variables we need later:
+
+```
+rejectState const target_state = targetRejectState();
+if (rejectState.reject)
+    { ... }
+if (rejectState.reverse)
+    { ... }
+```
+
+But, what if we could get rid of that intermediate variable, rejectState?
+
+## Structured bindings
+
+Structured bindings allow us to do just that. We can define a variable name for each variable in the struct inside square brackets [] and move the type out to the front. If you structure contains multiple different variable types, you can use `auto` instead of declaring the type, and the compiler will figure it out for you.
+
+```
+bool const [need_to_reject, need_to_reverse] = targetRejectState();
+if (need_to_reject)
+    { ... }
+if (need_to_reverse)
+    { ... }
+```
+
+Both solutions (using and not using structure bindings) are valid, and there are situations where one makes more sense (especially if there are a lot of variables in that struct).
 
 ## Arrays
 
