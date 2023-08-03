@@ -91,7 +91,7 @@ int const test(int const a, int const b)
 }
 ```
 
-In this case, having `const` parameters lets the compiler know that you will not change `a` and `b` inside your function and allows for some optimization. Returning a `const` variables doesn't really do much in this case, but it is useful sometimes when dealing with memory.
+In this case, having `const` parameters lets the compiler know that you will not change `a` and `b` inside your function and allows for some optimization. Returning a `const` variable doesn't really do much in this case and isn't usually recommended practice, but it is useful sometimes when dealing with memory.
 
 ### The main function
 
