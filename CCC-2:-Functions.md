@@ -38,7 +38,7 @@ When calling the `add` function, the computer copies the `int`s `1` and `2` to b
 
 The `int` result contains the return value, or output, from the function (`3`).
 
-In this case, we used `1` and `2` as argument values. Both are temporary variables, also called “r-values” (cause they're on the right side of the equals sign). Functions can also be called with “l-values,” or real variables. For example,
+In this case, we used `1` and `2` as argument values. Both are temporary variables, also called “r-values” (cause they're on the right side of the equals sign when initializing a variable). Functions can also be called with “l-values,” or real variables. For example,
 
 ```
 int x = 1;
