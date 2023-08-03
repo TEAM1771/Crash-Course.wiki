@@ -46,7 +46,7 @@ The simplest variable type is `bool`, short for boolean, and represents a `1` or
 
 - The operator `!` inverts a boolean, so `true` becomes `false` and vise-versa. 
 
-Also, "logical operators" can be used to compare variables and output a boolean. 
+Also, “logical operators” can be used to compare variables and output a boolean. 
 
 - The `==` (equals) operator compares two variables to determine if they are equal.
     - 5 == 5 can be replaced with true
@@ -78,7 +78,7 @@ To make it more confusing, not all variables are actually *variable*. Oftentimes
 
 ### Constexpr
 
-For example, there is no reason why the radius of the wheels on our robots would change while the program is running. In this case, the radius is already known when we write the software. For data like this, C++ has a feature called `constexpr`**` which allows placeholder variables to be utilized when writing the code. It is much easier to write and read code that uses the radius as a variable, so that the number has some meaning.
+For example, there is no reason why the radius of the wheels on our robots would change while the program is running. In this case, the radius is already known when we write the software. For data like this, C++ has a feature called `constexpr` which allows placeholder variables to be utilized when writing the code. It is much easier to write and read code that uses the radius as a variable, so that the number has some meaning.
 
 `constexpr units::meter_t WHEEL_RADIUS = 2_in;`
 
@@ -88,15 +88,15 @@ Later on, when doing the math for driving the robot, it is much more understanda
 
 than `driver.GetSelectedSensorVelocity() / 2653.227492901 * 0.0508`
 
-`Constexpr` variables are not actually stored in the memory of the computer when running the code. Instead, the **compiler** (a software which turns the code we write into something computers can understand) automatically "fills in" the variable wherever it is used. The two lines above woud produced the same software when compiled.
+`Constexpr` variables are not actually stored in the memory of the computer when running the code. Instead, the **compiler** (a software which translates the code we write into something computers can understand) automatically “fills in” the variable wherever it is used. The two lines above would produced the same software when compiled.
 
 ### Classic const
 
-Other types of data may not be known at **"compile time"** (when the program is compiled, so after it has been written but before it is actually run), but still should not be changed once they are known. This is the classic use of `const`. For example, the direction the joysticks are pointed can only be determined while the robot is enabled and recieving the data from the joysticks. However, there is no reason for the software to actually modify the data recieved. Instead, it simply needs to read the numbers and determine which way to move the robot. 
+Other types of data may not be known at **“compile time”** (when the program is compiled, so after it has been written but before it is actually run), but still should not be changed once they are known. This is the classic use of `const`. For example, driver inputs (they use PS5 controllers) can only be determined while the robot is enabled and receiving the data from the controllers. However, there is no reason for the software to actually modify the data received. Instead, it simply needs to read the numbers and determine which way to move the robot. 
 
 `int const jostick_x_value = PS1.getX();`
 `int const jostick_y_value = PS1.getY();`
 
-Later on, the software uses these numbers but has no reason to change them. The code is looped every 20ms, so after every 20ms the variables are deleted and it makes a new const variable with the new values.
+Later on, the software uses these numbers but has no reason to change them. The code is looped every 20ms, so after every 20ms the variables are deleted, and it makes a new const variable with the new values.
 
 Notice that `constexpr` is used on the **left** side of the variable type, while `const` is on the **right**.
