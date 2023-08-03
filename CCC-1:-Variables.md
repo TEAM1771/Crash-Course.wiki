@@ -14,7 +14,7 @@ Later on in the code, this variable can be retrieved, modified, deleted, etc.
 
 `a = 3;`
 
-`print(a);` - Outputs 3`
+`print(a);` - Outputs 3
 
 `int b = a - 2;`
 
