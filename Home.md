@@ -1,7 +1,7 @@
 This is a WIP by Joseph Farkas (MrRedness).
 
 ## CCC: C++ Crash Course
-We start by introducing the basics of C++ so that anyone with a little time can learn enough C++ to read and understand the following documentation and at least some of the codebase. You don't have to know much to get started and contribute to our code; you'll learn as you help!
+We introduce the basics of C++ so that anyone with a little time can learn enough C++ to read and understand at least some of our Robot's codebase. You don't have to know much to get started and contribute to our code; you'll learn as you help!
 
 ## RLD: Robot Library Docs
 The second chapter will go over some of the more common libraries we use in our code.
