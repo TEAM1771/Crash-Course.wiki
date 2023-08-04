@@ -61,7 +61,6 @@ However, this practice is highly discouraged in modern C++, because it's very ea
 A reference in C++ is like an alias or an alternative name for an existing variable. 
 * It allows you to create another name (reference) for a variable, and both names refer to the same data in memory. 
 * When you change the value through the reference, the original variable's value also changes.
-* References are handy when you want to share the same data between different parts of your program without making copies.
 
 Example 1: Basic Reference
 
@@ -82,6 +81,38 @@ int main()
     std::cout << “speed_ref: " << speed_ref << std::endl; // Output: speed_ref: 25
 }
 ```
+
+* References are handy when you want to share the same data between different parts of your program without making copies.
+* Most functions will take `const` references to avoid copying while preventing data modification.
+* However, taking a reference can also be used to modify data from outside inside a function.
+* We typically avoid this practice as it can be confusing to understand what happens to the data.
+
+Example 2: Using References in Functions 
+```
+void makeHeadingFieldRelative(frc::Rotation2d &heading)
+{
+    bool const is_red = isRed(); // Checks if robot is on red alliance
+
+    if (is_red) // If on red alliance, the heading needs to be mirrored around 90 deg
+        heading = frc::Rotation2d{180_deg} - heading;
+}
+
+int main()
+{
+     frc::Rotation2d right_heading{30_deg};
+
+     makeHeadingFieldRelative(right_heading);
+
+     // .Degrees().value() returns the heading as a double in degrees from 0 to 360
+     std::cout << right_heading.Degrees().value() << std::endl; // This outputs 150_deg if on red alliance
+}
+```
+
+* References must be declared on initialization (you have to tell it what to reference when making it)
+* References cannot be changed to reference a different variable
+* A reference is only valid as long as the data it is pointing to exists.
+
+
 ## Pointers
 
 ### Smart Pointers 😎 
