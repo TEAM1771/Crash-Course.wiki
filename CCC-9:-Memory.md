@@ -115,8 +115,30 @@ int main()
 
 ## Pointers
 
-### Smart Pointers 😎 
+Pointers are the super buff father of references. 
 
-## Pointers
+* Each variable actually has an address used by the computer to reference to its location in memory, just like a book in a library.
+* Pointers are special variables that hold the memory address of another variable
+> For example, a records book may store the "address" of each book in a library, rather than the data of the books themselves.
+
+
+Example: Using Pointers
+```
+#include <iostream>
+
+int main() {
+    int number = 42; // A regular integer variable
+    int* ptr = &number; // A pointer that stores the memory address of 'number'
+
+    std::cout << "Value of number: " << number << std::endl; // Output: Value of number: 42
+    std::cout << "Memory address of number: " << &number << std::endl; // Output: Memory address of number: 0x7ffc52e010ac
+
+    std::cout << "Value of ptr: " << ptr << std::endl; // Output: Value of ptr: 0x7ffc52e010ac
+    std::cout << "Value stored at the memory address pointed by ptr: " << *ptr << std::endl;
+    // Output: Value stored at the memory address pointed by ptr: 42
+
+    return 0;
+}
+```
 
 ### Smart Pointers 😎 
