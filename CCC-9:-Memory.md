@@ -46,10 +46,10 @@ Example:
 void logRobot()
 {
     std::string* log = new std::string[10];
-    log[0] = "Robot Started";
-    log[1] = "Autonomous Selected";
+    log[0] = “Robot Started”;
+    log[1] = “Autonomous Selected”;
     ...
-    log[10] = "Ending log";
+    log[10] = “Ending log”;
 
     delete[] L; // If this line isn't used, the memory will become unusable.
 }
@@ -72,15 +72,17 @@ int main()
     int speed = 20;
     int &speed_ref = speed; // speed_ref is a reference to speed
 
-    std::cout << “speed: " << speed << std::endl;     // Output: speed: 20
-    std::cout << “speed_ref: " << speed_ref << std::endl; // Output: speed_ref: 20
+    std::cout << speed << std::endl;     // Output: 20
+    std::cout << speed_ref << std::endl; // Output: 20
 
     speed_ref = 25; // Updating the value through the reference
 
-    std::cout << “speed: " << speed << std::endl;     // Output: speed: 25
-    std::cout << “speed_ref: " << speed_ref << std::endl; // Output: speed_ref: 25
+    std::cout << speed << std::endl;     // Output: 25
+    std::cout << speed_ref << std::endl; // Output: 25
 }
 ```
+
+* References are declared by using an ampersand `&` before the variable name and are assigned directly to another variable.
 
 * References are handy when you want to share the same data between different parts of your program without making copies.
 * Most functions will take `const` references to avoid copying while preventing data modification.
@@ -130,15 +132,66 @@ int main() {
     int number = 42; // A regular integer variable
     int* ptr = &number; // A pointer that stores the memory address of 'number'
 
-    std::cout << "Value of number: " << number << std::endl; // Output: Value of number: 42
-    std::cout << "Memory address of number: " << &number << std::endl; // Output: Memory address of number: 0x7ffc52e010ac
+    std::cout << number << std::endl;  // Output: Value of number: 42
+    std::cout << &number << std::endl; // Output: Memory address of number: 0x7ffc52e010ac
 
-    std::cout << "Value of ptr: " << ptr << std::endl; // Output: Value of ptr: 0x7ffc52e010ac
-    std::cout << "Value stored at the memory address pointed by ptr: " << *ptr << std::endl;
-    // Output: Value stored at the memory address pointed by ptr: 42
+    std::cout << ptr << std::endl;  // Output: Value of ptr: 0x7ffc52e010ac
+    std::cout << *ptr << std::endl; // Output: Value stored at the memory address pointed by ptr: 42
 
     return 0;
 }
 ```
 
+* A pointer variable is declared using an asterisk `*` following the variable type (`int`) and needs to be assigned to the memory address of another `int` variable by placing an ampersand `&` before the variable name.
+
+* Trying to print out `ptr` will only print the memory address of the variable it is assigned to. When you want to actually manage the data it points to, use an asterisk `*` before the pointer name to “deference” the pointer and actually access the data.
+
+* Pointers are necessary to work with data on the heap, but can also be used for stack variables.
+
+* Remember to be careful when using pointers to ensure they point to valid memory addresses and avoid accessing memory that has been deleted.
+
 ### Smart Pointers 😎 
+Smart pointers are special objects in C++ that behave like regular pointers but provide automatic memory management. They automatically deallocate the memory they point to when the smart pointer goes out of scope, ensuring that we don't have to manually release memory like we do with regular pointers.
+
+Example: Using Smart Pointers
+
+cpp
+Copy code
+#include <iostream>
+#include <memory> // Include the smart pointer library
+
+int main() {
+    // Using std::unique_ptr for exclusive ownership
+    std::unique_ptr<int> uniquePtr = std::make_unique<int>(42);
+    std::cout << "Value of uniquePtr: " << *uniquePtr << std::endl; // Output: Value of uniquePtr: 42
+
+    // Using std::shared_ptr for shared ownership
+    std::shared_ptr<int> sharedPtr1 = std::make_shared<int>(100);
+    std::shared_ptr<int> sharedPtr2 = sharedPtr1; // Both sharedPtr1 and sharedPtr2 now share ownership
+    std::cout << "Value of sharedPtr1: " << *sharedPtr1 << std::endl; // Output: Value of sharedPtr1: 100
+    std::cout << "Value of sharedPtr2: " << *sharedPtr2 << std::endl; // Output: Value of sharedPtr2: 100
+
+    // Using std::weak_ptr to avoid circular references
+    std::shared_ptr<int> sharedPtr3 = std::make_shared<int>(200);
+    std::weak_ptr<int> weakPtr = sharedPtr3; // weakPtr observes sharedPtr3 without affecting its ownership
+    std::cout << "Value of sharedPtr3: " << *sharedPtr3 << std::endl; // Output: Value of sharedPtr3: 200
+
+    // Note that to access the value of a weak_ptr, we have to check if it's still valid
+    if (auto sharedPtr4 = weakPtr.lock()) {
+        std::cout << "Value of weakPtr: " << *sharedPtr4 << std::endl; // Output: Value of weakPtr: 200
+    } else {
+        std::cout << "weakPtr is no longer valid." << std::endl;
+    }
+
+    // When the sharedPtr3 goes out of scope, the memory is deallocated automatically
+    return 0;
+}
+In this example, we use three types of smart pointers:
+
+std::unique_ptr: It provides exclusive ownership. When the unique_ptr goes out of scope or gets deleted, it automatically deallocates the memory it points to.
+
+std::shared_ptr: It provides shared ownership. Multiple shared_ptr objects can share ownership of the same memory. When the last shared_ptr that owns the memory goes out of scope or gets deleted, the memory is deallocated.
+
+std::weak_ptr: It observes shared ownership without contributing to the reference count. It is useful to prevent circular references between shared_ptr objects, which can lead to memory leaks.
+
+Smart pointers make memory management safer and more convenient by automatically handling memory deallocation. They are an excellent way to manage dynamically allocated memory and help prevent memory leaks and other memory-related bugs.
