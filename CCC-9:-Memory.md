@@ -143,49 +143,54 @@ int main() {
 ```
 
 * A pointer variable is declared using an asterisk `*` following the variable type (`int`) and needs to be assigned to the memory address of another `int` variable by placing an ampersand `&` before the variable name.
-
 * Trying to print out `ptr` will only print the memory address of the variable it is assigned to. When you want to actually manage the data it points to, use an asterisk `*` before the pointer name to “deference” the pointer and actually access the data.
-
 * Pointers are necessary to work with data on the heap, but can also be used for stack variables.
-
 * Remember to be careful when using pointers to ensure they point to valid memory addresses and avoid accessing memory that has been deleted.
 
 ### Smart Pointers 😎 
-Smart pointers are special objects in C++ that behave like regular pointers but provide automatic memory management. They automatically deallocate the memory they point to when the smart pointer goes out of scope, ensuring that we don't have to manually release memory like we do with regular pointers.
+* Smart pointers are special objects in C++ that behave like regular pointers but provide automatic memory management for heap data.
+* Essentially, they act like an assistant that keeps track of the ownership of a heap variable and automatically deletes it when nobody needs it anymore.
+* They automatically free the memory they point to when the smart pointer goes out of scope, ensuring that we don't have to manually release memory like we do with regular pointers.
+* This is the recommended way to manage data on the heap.
 
 Example: Using Smart Pointers
 
-cpp
-Copy code
+```
 #include <iostream>
 #include <memory> // Include the smart pointer library
 
-int main() {
+int main() 
+{
     // Using std::unique_ptr for exclusive ownership
-    std::unique_ptr<int> uniquePtr = std::make_unique<int>(42);
-    std::cout << "Value of uniquePtr: " << *uniquePtr << std::endl; // Output: Value of uniquePtr: 42
+    std::unique_ptr<int> unique_ptr = std::make_unique<int>(42);
+    std::cout << << *unique_ptr << std::endl; // Output: Value of unique_ptr: 42
+    // This heap variable will "stay alive" until unique_ptr goes out of scope, after which it will automatically be deleted
 
     // Using std::shared_ptr for shared ownership
-    std::shared_ptr<int> sharedPtr1 = std::make_shared<int>(100);
-    std::shared_ptr<int> sharedPtr2 = sharedPtr1; // Both sharedPtr1 and sharedPtr2 now share ownership
-    std::cout << "Value of sharedPtr1: " << *sharedPtr1 << std::endl; // Output: Value of sharedPtr1: 100
-    std::cout << "Value of sharedPtr2: " << *sharedPtr2 << std::endl; // Output: Value of sharedPtr2: 100
+    std::shared_ptr<int> shared_ptr1 = std::make_shared<int>(100);
+    std::shared_ptr<int> shared_ptr2 = shared_ptr1; // Both shared_ptr1 and shared_ptr2 now share ownership
+    std::cout << *shared_ptr1 << std::endl; // Output: Value of shared_ptr1: 100
+    std::cout << *shared_ptr2 << std::endl; // Output: Value of shared_ptr2: 100
+    // This variable will "stay alive" until both shared_ptrs go out of scope, after which it will automatically be deleted
 
     // Using std::weak_ptr to avoid circular references
-    std::shared_ptr<int> sharedPtr3 = std::make_shared<int>(200);
-    std::weak_ptr<int> weakPtr = sharedPtr3; // weakPtr observes sharedPtr3 without affecting its ownership
-    std::cout << "Value of sharedPtr3: " << *sharedPtr3 << std::endl; // Output: Value of sharedPtr3: 200
-
-    // Note that to access the value of a weak_ptr, we have to check if it's still valid
-    if (auto sharedPtr4 = weakPtr.lock()) {
-        std::cout << "Value of weakPtr: " << *sharedPtr4 << std::endl; // Output: Value of weakPtr: 200
+    std::shared_ptr<int> shared_ptr3 = std::make_shared<int>(200);
+    std::weak_ptr<int> weak_ptr = shared_ptr3; // weak_ptr observes shared_ptr3 without affecting its ownership
+    std::cout << *shared_ptr3 << std::endl; // Output: Value of shared_ptr3: 200
+    // This variable will "stay alive" until only the shared_ptr3 goes out of scope, after which it will automatically be deleted
+    // This means there is the possibility that weak_ptr becomes invalid
+    // To access the value of a weak_ptr, we have to check if it's still valid
+    if (auto shared_ptr4 = weak_ptr.lock()) {
+        std::cout << *shared_ptr4 << std::endl; // Output: Value of weak_ptr: 200
     } else {
-        std::cout << "weakPtr is no longer valid." << std::endl;
+        std::cout << "weak_ptr is no longer valid." << std::endl;
     }
 
-    // When the sharedPtr3 goes out of scope, the memory is deallocated automatically
+    // When the shared_ptr3 goes out of scope, the memory is deallocated automatically
     return 0;
 }
+```
+
 In this example, we use three types of smart pointers:
 
 std::unique_ptr: It provides exclusive ownership. When the unique_ptr goes out of scope or gets deleted, it automatically deallocates the memory it points to.
@@ -194,4 +199,4 @@ std::shared_ptr: It provides shared ownership. Multiple shared_ptr objects can s
 
 std::weak_ptr: It observes shared ownership without contributing to the reference count. It is useful to prevent circular references between shared_ptr objects, which can lead to memory leaks.
 
-Smart pointers make memory management safer and more convenient by automatically handling memory deallocation. They are an excellent way to manage dynamically allocated memory and help prevent memory leaks and other memory-related bugs.
+* Smart pointers make memory management safer and more convenient by automatically handling memory deallocation. 
