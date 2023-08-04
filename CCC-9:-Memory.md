@@ -200,3 +200,5 @@ std::shared_ptr: It provides shared ownership. Multiple shared_ptr objects can s
 std::weak_ptr: It observes shared ownership without contributing to the reference count. It is useful to prevent circular references between shared_ptr objects, which can lead to memory leaks.
 
 * Smart pointers make memory management safer and more convenient by automatically handling memory deallocation. 
+
+* We often use unique_ptrs to allow functions to point to a variable that can only be initalized after the robot's OS fully boots and the RoboRIO is able to connect over CAN to devices such as motors.
