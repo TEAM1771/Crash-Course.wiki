@@ -57,6 +57,8 @@ Structured bindings allow us to do just that.
 * We can define a variable name for each variable in the struct inside square brackets [] and move the type out to the front. 
 * If you structure contains multiple different variable types, you can use `auto` instead of declaring the type, and the compiler will figure it out for you.
 
+Check out [this](https://youtu.be/eUsTO5BO3WI) video for more.
+
 ```
 bool const [need_to_reject, need_to_reverse] = targetRejectState();
 if (need_to_reject)
