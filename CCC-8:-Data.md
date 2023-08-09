@@ -1,9 +1,13 @@
 ## Structs
 
-We already briefly discussed structures in lesson 5: Objects, but I thought now would be a good time to bring back that idea and explore it a bit further. Why and when do programmers use structs? Probably the most frequent use-case is returning multiple variables. For example, let me show you a function we use as part of aiming:
+We already briefly discussed structures in lesson 5: Objects, but I thought now would be a good time to bring back that idea and explore it a bit further. 
+
+**Why and when do programmers use structs?**
+
+Probably the most frequent use-case is returning multiple variables. For example, let me show you a function we used in Robosaurus's code:
 
 ```
-rejectState targetRejectState()
+rejectState getRejectState()
 {
     bool reject;
     bool reverse;
@@ -15,7 +19,16 @@ rejectState targetRejectState()
 }
 ```
 
-This function analyzes the color of balls passing through our hopcore/elevator into the shooter. If it notices the color of a ball is wrong, reject (purposefully miss our shot) becomes true, and after the ball is shot out (rejected), if the next ball is the right color (we don't want to reject it), reverse becomes true for about 0.25 seconds. This asks us to reverse the hopcore for 0.25 seconds in order to allow enough time for the turret to aim back onto the target (it gains the turret .5 seconds in total, since the ball has to go back up the elevator). Rather than having two functions trying to deal separately with rejection and reversal, it made much more sense to combine them as their logic is intertwined. However, it is not a good idea to handle rejection and reversal by the function, since at some points we want to ignore one or both of them. Instead, we want to return both as booleans, but we can't return 2 variables. In comes structs! Since each instance of a struct is only one variable but can contain multiple variables, we can use this to return both booleans. In this case, rejectState is a struct defined as:
+This function analyzes the color of balls passing through our hopcore/elevator into the shooter. 
+
+> If it notices the color of a ball is wrong, reject (we want to get rid of the ball) becomes true, and after the ball is shot out, if the next ball is the right color (we don't want to get rid of it), reverse becomes true for about 0.25 seconds. This asks us to reverse the hopcore for 0.25 seconds in order to allow enough time for the turret to aim back onto the target (it gains the turret 0.5 seconds in total, since the ball has to go back up the elevator). 
+
+Rather than having two functions trying to deal separately with rejection and reversal, it made much more sense to **combine** them, as their logic is intertwined. We want to return both as booleans, but we can't return 2 variables. 
+
+In comes structs!
+* Since each instance of a struct is only one variable but can contain multiple variables, we can use this to return both booleans. 
+
+In this case, rejectState is a struct defined as:
 
 ```
 struct rejectState
@@ -25,7 +38,7 @@ struct rejectState
 };
 ```
 
-Now, what happens when we try to use the targetRejectState() function? Sure, we could store the result as an instance of rejectState and then get the specific variables we need later:
+Now, what happens when we try to use the getRejectState() function? Sure, we could store the result as an instance of rejectState and then get the specific variables we need later:
 
 ```
 rejectState const target_state = targetRejectState();
@@ -39,7 +52,10 @@ But, what if we could get rid of that intermediate variable, rejectState?
 
 ## Structured bindings
 
-Structured bindings allow us to do just that. We can define a variable name for each variable in the struct inside square brackets [] and move the type out to the front. If you structure contains multiple different variable types, you can use `auto` instead of declaring the type, and the compiler will figure it out for you.
+Structured bindings allow us to do just that. 
+
+* We can define a variable name for each variable in the struct inside square brackets [] and move the type out to the front. 
+* If you structure contains multiple different variable types, you can use `auto` instead of declaring the type, and the compiler will figure it out for you.
 
 ```
 bool const [need_to_reject, need_to_reverse] = targetRejectState();
@@ -53,11 +69,15 @@ Both solutions (using and not using structure bindings) are valid, and there are
 
 ## Arrays
 
-Now, what about storing a lot of related data/variables together? Like, the temperature of each motor on the robot, or a list of commands the robot needs to execute? An array is very useful in these circumstances, as long as the number of variables you want to store is constant. 
+Now, what about storing **a lot of** related data/variables together? 
+
+
+> Like, the temperature of each motor on the robot, or a list of commands the robot needs to execute? 
+An array is very useful in these circumstances, as long as the number of variables you want to store is constant. 
 
 ### C-style array
 
-* The traditional method for creating arrays in C uses brackets, a style most languages adopted.
+The traditional method for using arrays in C is **brackets**, a style most languages adopted.
 
 ```
 #include <iostream>
@@ -85,14 +105,18 @@ int main() {
 }
 ```
 
-* Behind the scenes, an array is essentially just a group of variables stored in a row. 
+Behind the scenes, an array is essentially just a group of variables stored in a **row**. 
 * The number inside the brackets when accessing an array element simply tells the computer to look that many variables to the right of the first variable.
-* For example, the line `temps[2] = 30` tells the computer to look two integers right of the beginning of the array and make that variable 30.
+
+> For example, the line `temps[2] = 30` tells the computer to look two integers right of the beginning of the array and make that variable 30.
+
 * This means the index `0` is actually the beginning of an array, not `1`.
 * This also means if you try to access an element outside the array, such as `temps[10]`, you may end up messing up another variable in your program or causing very funky behavior!
 * An additional downside to C-style arrays is that there is no way to access the size of the array once it has been created
 
 ### std::array
+
+
 
 ## Vector
 
