@@ -1,4 +1,4 @@
-Variables in programming languages are very similar to the X,Y, and Zs you use in your math class. 
+**Variables in programming languages are very similar to the X,Y, and Zs you use in your math class.** 
 
 * The heart of any computer program is working with data. 
 * Variables can be used to hold data and allow it to be modified by the program (hence *variable*). 
@@ -6,7 +6,7 @@ Variables in programming languages are very similar to the X,Y, and Zs you use i
 
 ## Types of Variables
 
-Let's talk about types of variables. 
+**Let's talk about types of variables. **
 
 * All variables are eventually represented as 0s and 1s in the computers memory, but different types of variables allow programmers to more easily work with different types of data. 
 
@@ -62,7 +62,7 @@ However, there is a key difference when dividing integers
 
 `int modulo = d % a;` 1
 
-The simplest variable type is `bool`, short for boolean, and represents a `1` or `0`, aka `true` or `false`. 
+The **simplest** variable type is `bool`, short for boolean, and represents a `1` or `0`, aka `true` or `false`. 
 
 - The operator `!` inverts a boolean, so `true` becomes `false` and vise-versa. 
 
