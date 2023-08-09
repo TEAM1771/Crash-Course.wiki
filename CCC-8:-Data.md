@@ -57,7 +57,7 @@ Structured bindings allow us to do just that.
 * We can define a variable name for each variable in the struct inside square brackets [] and move the type out to the front. 
 * If you structure contains multiple different variable types, you can use `auto` instead of declaring the type, and the compiler will figure it out for you.
 
-Check out [this](https://youtu.be/eUsTO5BO3WI) video for more.
+Check out [this video](https://youtu.be/eUsTO5BO3WI) for more.
 
 ```
 bool const [need_to_reject, need_to_reverse] = targetRejectState();
@@ -119,11 +119,16 @@ Behind the scenes, an array is essentially just a group of variables stored in a
 ### std::array
 
 
+For more about arrays, check [this](https://www.youtube.com/watch?v=ENDaJi08jCU&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=30) out!
 
 ## Vector
+
+Here's a [video](https://www.youtube.com/watch?v=PocJ5jXv8No&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=46) if you want to learn more about vectors.
 
 ## Casting
 
 ### C-style casts (avoid)
 
 ### Static casts
+
+Learn more about casting from [this video](https://www.youtube.com/watch?v=pWZS1MtxI-A&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=69) or this [website](https://en.cppreference.com/w/cpp/language/explicit_cast) for the geeks.
