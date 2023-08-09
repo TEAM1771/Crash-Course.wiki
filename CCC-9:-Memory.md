@@ -151,7 +151,7 @@ int main() {
 Smart pointers are special objects in C++ that behave like regular pointers but provide automatic memory management for heap data.
 * Essentially, they act like an assistant that keeps track of the ownership of a heap variable and automatically deletes it when nobody needs it anymore.
 * They automatically free the memory they point to when the smart pointer goes out of scope, ensuring that we don't have to manually release memory like we do with regular pointers.
-* This is the recommended way to manage data on the heap.
+* This is the **recommended** way to manage data on the heap.
 
 Example: Using Smart Pointers
 
