@@ -53,7 +53,44 @@ Both solutions (using and not using structure bindings) are valid, and there are
 
 ## Arrays
 
+Now, what about storing a lot of related data/variables together? Like, the temperature of each motor on the robot, or a list of commands the robot needs to execute? An array is very useful in these circumstances, as long as the number of variables you want to store is constant. 
+
 ### C-style array
+
+* The traditional method for creating arrays in C uses brackets, a style most languages adopted.
+
+```
+#include <iostream>
+
+int main() {
+    // Declare a C-style array of integers
+    int temps[4]; // This creates space for 4 integers
+
+    // Initialize the array elements
+    temps[0] = 85;
+    temps[1] = 50;
+    temps[2] = 78;
+    temps[3] = 70;
+
+    // Access and print array elements
+    std::cout << "Temps: ";
+    for (int i = 0; i < 4; i++) {
+        int temp = scores[i]; // Retrieves the data at index "i"
+        std::cout << temp << " ";
+        if (temp > 80)
+            std::cout << "OVERHEATING!" << " ";
+    }
+
+    std::cout << std::endl;
+}
+```
+
+* Behind the scenes, an array is essentially just a group of variables stored in a row. 
+* The number inside the brackets when accessing an array element simply tells the computer to look that many variables to the right of the first variable.
+* For example, the line `temps[2] = 30` tells the computer to look two integers right of the beginning of the array and make that variable 30.
+* This means the index `0` is actually the beginning of an array, not `1`.
+* This also means if you try to access an element outside the array, such as `temps[10]`, you may end up messing up another variable in your program or causing very funky behavior!
+* An additional downside to C-style arrays is that there is no way to access the size of the array once it has been created
 
 ### std::array
 
