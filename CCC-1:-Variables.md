@@ -6,7 +6,7 @@
 
 ## Types of Variables
 
-**Let's talk about types of variables.**
+** Let's talk about types of variables. **
 
 * All variables are eventually represented as 0s and 1s in the computers memory, but different types of variables allow programmers to more easily work with different types of data. 
 
