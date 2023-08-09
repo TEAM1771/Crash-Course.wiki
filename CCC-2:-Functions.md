@@ -1,11 +1,11 @@
-** Just like variables, functions in programming languages are similiar to what you learned in math. **
+**Just like variables, functions in programming languages are similiar to what you learned in math.**
 
 * The idea is simple: a function can take inputs, do work on them, and then return outputs. 
 * However, in reality functions are much more powerful and versatile. 
 * They are used by programmers to reduce repeated code and simplify. 
 * Let's break it down and show some examples.
 
-** A function consists of two parts, a *declaration* and a *definition*. ** 
+**A function consists of two parts, a *declaration* and a *definition*.** 
 
 * The declaration includes the functions *return type* (the type of variable it outputs or returns), *name*, and *parameters* (inputs). 
 * The definition is the functions logic and defines what the functions should actually do.
