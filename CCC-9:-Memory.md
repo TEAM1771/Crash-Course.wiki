@@ -57,6 +57,8 @@ void logRobot()
 
 However, this practice is highly discouraged in modern C++, because it's very easy to mess up and forget to free (or accidentally delete too early) your memory. Instead, tools such as references and smart pointers can help you manage heap data easily.
 
+Here's a [great video](https://www.youtube.com/watch?v=wJ1L2nSIV1s&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=54) about stack vs heap memory.
+
 ## References
 A reference in C++ is like an alias or an alternative name for an existing variable. 
 * It allows you to create another name (reference) for a variable, and both names refer to the same data in memory. 
@@ -114,6 +116,7 @@ int main()
 * References cannot be changed to reference a different variable
 * A reference is only valid as long as the data it is pointing to exists.
 
+Learn more about references from [this video](https://www.youtube.com/watch?v=IzoFn3dfsPA&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=17)!
 
 ## Pointers
 
@@ -146,6 +149,8 @@ int main() {
 * Trying to print out `ptr` will only print the memory address of the variable it is assigned to. When you want to actually manage the data it points to, use an asterisk `*` before the pointer name to “deference” the pointer and actually access the data.
 * Pointers are necessary to work with data on the heap, but can also be used for stack variables.
 * Remember to be careful when using pointers to ensure they point to valid memory addresses and avoid accessing memory that has been deleted.
+
+Check out [this video](https://www.youtube.com/watch?v=DTxHyVn0ODg&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=16) for more on pointers.
 
 ### Smart Pointers 😎 
 Smart pointers are special objects in C++ that behave like regular pointers but provide automatic memory management for heap data.
@@ -202,3 +207,5 @@ std::weak_ptr: It observes shared ownership without contributing to the referenc
 * Smart pointers make memory management safer and more convenient by automatically handling memory deallocation. 
 
 * We often use unique_ptrs to allow functions to point to a variable that can only be initalized after the robot's OS fully boots and the RoboRIO is able to connect over CAN to devices such as motors.
+
+If you wish to learn more about smart pointers, check [this video](https://www.youtube.com/watch?v=UOB7-B2MfwA&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=43&pp=iAQB) out!
