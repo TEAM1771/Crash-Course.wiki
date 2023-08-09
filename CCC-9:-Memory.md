@@ -10,7 +10,7 @@ The stack is like a small, temporary storage area for your program.
 
 ### How to Use the Stack:
 
-* Every example we have seen so far has actually been with the stack. 
+* Every example we have seen so far in this guide has actually been with the stack. 
 * Most of the data we deal with in robotics is small, like commands or sensor data. 
 * Any variable created without specifically requesting to use the heap will be placed on the stack.
 * However, some std objects store data on the heap, such as vectors, which is helpful when dealing with large amounts of data.
@@ -148,7 +148,7 @@ int main() {
 * Remember to be careful when using pointers to ensure they point to valid memory addresses and avoid accessing memory that has been deleted.
 
 ### Smart Pointers 😎 
-* Smart pointers are special objects in C++ that behave like regular pointers but provide automatic memory management for heap data.
+Smart pointers are special objects in C++ that behave like regular pointers but provide automatic memory management for heap data.
 * Essentially, they act like an assistant that keeps track of the ownership of a heap variable and automatically deletes it when nobody needs it anymore.
 * They automatically free the memory they point to when the smart pointer goes out of scope, ensuring that we don't have to manually release memory like we do with regular pointers.
 * This is the recommended way to manage data on the heap.
