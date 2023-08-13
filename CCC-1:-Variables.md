@@ -133,3 +133,5 @@ Later on, the software uses these numbers but has no reason to change them.
 The code is looped every 20ms, so after every 20ms the variables are deleted, and it makes a new const variable with the new values.
 
 * Notice that `constexpr` is used on the **left** side of the variable type, while `const` is on the **right**.
+
+For more on const, check out this [video](https://www.youtube.com/watch?v=4fJBrditnJU&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=33).
