@@ -57,6 +57,7 @@ void logRobot()
 
 However, this practice is highly discouraged in modern C++, because it's very easy to mess up and forget to free (or accidentally delete too early) your memory. Instead, tools such as references and smart pointers can help you manage heap data easily.
 
+### Extra Resources
 Here's a [great video](https://www.youtube.com/watch?v=wJ1L2nSIV1s&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=54) about stack vs heap memory.
 
 ## References
@@ -150,6 +151,7 @@ int main() {
 * Pointers are necessary to work with data on the heap, but can also be used for stack variables.
 * Remember to be careful when using pointers to ensure they point to valid memory addresses and avoid accessing memory that has been deleted.
 
+### Extra Resources
 Check out [this video](https://www.youtube.com/watch?v=DTxHyVn0ODg&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=16) for more on pointers.
 
 ### Smart Pointers 😎 
@@ -208,4 +210,5 @@ std::weak_ptr: It observes shared ownership without contributing to the referenc
 
 * We often use unique_ptrs to allow functions to point to a variable that can only be initalized after the robot's OS fully boots and the RoboRIO is able to connect over CAN to devices such as motors.
 
+### Extra Resources
 If you wish to learn more about smart pointers, check [this video](https://www.youtube.com/watch?v=UOB7-B2MfwA&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=43&pp=iAQB) out!
