@@ -35,6 +35,7 @@ Later on in the code, this variable can be retrieved, modified, deleted, etc.
 
 As you can see, variables can also be utilized in functions (covered in the next lesson), such as the print function shown above (not a real function), and with math.
 
+### Extra Resources
 If you're still confused or want to learn more, check out this [video](https://www.youtube.com/watch?v=zB9RI8_wExo&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=8)!
 
 ## Operators
@@ -134,4 +135,5 @@ The code is looped every 20ms, so after every 20ms the variables are deleted, an
 
 * Notice that `constexpr` is used on the **left** side of the variable type, while `const` is on the **right**.
 
+### Extra Resources
 For more on const, check out this [video](https://www.youtube.com/watch?v=4fJBrditnJU&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=33).
