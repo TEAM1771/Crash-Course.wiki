@@ -172,8 +172,6 @@ This example code would have the same result as the for loop example above.
 > For example, if you want to run code for as long as button is pressed down, you could use `while(BUTTON_PRESSED){}`. You could also run a while loop for a certain number of seconds by checking if the time has exceeded the limit: `while(current_time < 30_s)`.
 
 ### Extra Resources
-More resources on for/while: 
-
-[The Cherno video](https://www.youtube.com/watch?v=_1AwR-un4Hk&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=14) 
-
+If you want to see a couple more examples, check out:
+[The Cherno video](https://www.youtube.com/watch?v=_1AwR-un4Hk&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=14), or
 W3Schools ([while](https://www.w3schools.com/cpp/cpp_while_loop.asp) and [for](https://www.w3schools.com/cpp/cpp_for_loop.asp)).
