@@ -134,4 +134,4 @@ SparkMax1771 hood{5, rev::CANSparkMax::IdleMode::kCoast, Hood::MAX, Hood::DOWN};
 ```
 
 ### Extra Resources
-**More information from [Geeks4Geeks](https://www.geeksforgeeks.org/default-arguments-c/)**
+More information from [Geeks4Geeks](https://www.geeksforgeeks.org/default-arguments-c/)
