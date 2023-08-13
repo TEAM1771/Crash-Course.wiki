@@ -1,10 +1,19 @@
 ## The build process and multiple files
 
-Everything we have learned so far has assumed that our entire C++ program exists within one file. However, this is not realisitic for real-world programs, because that file would soon get very large and difficult to organize. In addition, you need multiple files when you include dependencies, or code that other people write (including the C++ standard library). 
+* Everything we have learned so far has assumed that our entire C++ program exists within one file. 
+* However, this is not realisitic for real-world programs, because that file would soon get very large and difficult to organize. 
+* In addition, you need multiple files when you include dependencies, or code that other people write (including the C++ standard library). 
 
 To accomplish this, you can write multiple ".cpp" files that can compile seperately and then be "linked" by a linker program. This allows you to write a function in one file but use it in another. 
 
-During the build process, the compiler turns each ".cpp" file (aka a "translation unit") into a ".o" (object) file. Following that, the linker links the .o files, finding functions (and even variables, but we won't get into that now) that exist in one object file and allowing them to be used in other files. However, there is one major problem: compiling happens before linking. This means that the compiler has no clue which functions exist in other files. To fix this, you must include the **"declaration"** of each function in each ".cpp" file. As a reminder, the declaration of a function is the return type, the name, and the parameters, but not the logic inside brackets.
+* During the build process, the compiler turns each ".cpp" file (aka a "translation unit") into a ".o" (object) file. 
+* Following that, the linker links the .o files, finding functions (and even variables) that exist in one object file and allowing them to be used in other files. 
+
+However, there is one major problem: compiling happens before linking. This means that the compiler has no clue which functions exist in other files. 
+
+> To fix this, you must include the **"declaration"** of each function in each ".cpp" file. 
+
+As a reminder, the declaration of a function is the return type, the name, and the parameters, but not the logic inside brackets.
 
 
 **File Drive.cpp:**
@@ -35,9 +44,12 @@ int main()
 
 Now let's say you have 10 files in your program, and each of those files needs to access 2 or 3 common functions found in a single .cpp file. It would start to get very annoying if you had to copy those functions' declarations over and over again. To solve this problem, **header files** were introduced (this can either be ".h" or ".hpp" files).
 
-We have already mentioned the `#include` statement when discussing the standard library. `#include` is just a fancy way of saying "copy-and-paste" the contents of this header file into here." `#include` is actually a preprocessor statement, which means it is run before the compiler. This allows you to store function declarations inside a header file, and then include the header file wherever you need to use that function.
+We have already mentioned the `#include` statement when discussing the standard library. 
+* `#include` is just a fancy way of saying "copy-and-paste" the contents of this header file into here. 
+* `#include` is actually a preprocessor statement, which means it is run before the compiler. 
+* This allows you to store function declarations inside a header file, and then include the header file wherever you need to use that function.
 
-**Following the example from earlier, it can be re-written as:**
+Following the example from earlier, it can be re-written as:
 
 **Drive.cpp:**
 ```
@@ -65,11 +77,11 @@ int main()
 }
 ```
 
-**Here is an example of the Intake.hpp and Intake.cpp files from our codebase**
+Here is an example of the Intake.hpp and Intake.cpp files from our codebase
 
 **Intake.hpp:**
 ```
-#pragma once
+#pragma once // This ensures the .hpp file isn't accidentily included twice
 #include "Buttons.hpp"
 
 namespace Intake
