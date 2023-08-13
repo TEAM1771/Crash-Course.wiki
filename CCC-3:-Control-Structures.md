@@ -129,7 +129,7 @@ More resources on if/else:
 
 [The Cherno video](https://www.youtube.com/watch?v=qEgCT87KOfc&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=12)
 
-[W3Schools](https://www.w3schools.com/cpp/cpp_booleans_expressions.asp), 
+[W3Schools](https://www.w3schools.com/cpp/cpp_booleans_expressions.asp)
 
 ## FOR
 
