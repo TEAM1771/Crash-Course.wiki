@@ -160,17 +160,24 @@ void Intake::goHalfwayDown()
 }
 ```
 
-As you can see, public functions (to be accessed from outside the Intake.cpp file) are declared in "Intake.hpp", inside the "Intake" namespace, but their definitions remain inside "Intake.cpp" along with variables which don't need to be accessed from elsewhere
+As you can see, public functions (to be accessed from outside the Intake.cpp file) are declared in "Intake.hpp", inside the "Intake" namespace, but their definitions remain inside "Intake.cpp" along with (private) variables which don't need to be accessed from elsewhere
 
 Inside "Intake.cpp", function declarations must be written as "Intake::" followed by the function name.
 
-**If we wanted to use any of the functions in the Intake namespace, we could simply use #include "Intake.hpp"**
+**If we wanted to use any of the functions in the Intake namespace in a different file, we could simply use #include "Intake.hpp"**
 
 ## #pragma once
 
-You may have noticed the statement `#pragma once` in the Intake.hpp file. Remember that `#include` simply copy-and-pastes the contents of a header file? Imagine a scenario in which you incude a header file more than once in a .cpp file. This would mean that .cpp file contains multiple declarations of a function, which would prevent compilation as this is not allowed. This may sound unlikely, but it is actually very common. 
+You may have noticed the statement `#pragma once` in the Intake.hpp file. 
+* Remember that `#include` simply copy-and-pastes the contents of a header file? 
+* Imagine a scenario in which you incude a header file more than once in a .cpp file. 
+* This would mean that .cpp file contains multiple declarations of a function, which would prevent compilation as this is not allowed. 
+* This may sound unlikely, but it is actually very common. 
 
-Let's say you have multiple header files that each have function(s) that have a parameter or return type that is a unit from the WPILIB library (units::degree_t, units::meters_per_second_t, etc.). Each of those header files would need to include that unit class from the WPILIB library by utilizing `#include`. This happens all the time in our code base. Now, if you were to include those header files in one .cpp file, compilation would fail, as the unit would be declared more than once. 
+Let's say you have multiple header files that each have function(s) that have a parameter or return type that is a unit from the WPILIB library (units::degree_t, units::meters_per_second_t, etc.). 
+* Each of those header files would need to include that unit class from the WPILIB library by utilizing `#include`. 
+* This happens all the time in our code base. 
+* Now, if you were to include those header files in one .cpp file, compilation would fail, as the unit would be declared more than once. 
 
 **To solve this, the `#pragma once` statement checks to see if that particular .hpp file has been included already.**
 
