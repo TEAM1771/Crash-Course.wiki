@@ -118,6 +118,157 @@ Behind the scenes, an array is essentially just a group of variables stored in a
 
 ### std::array
 
+`std::array` is a **container**, or class, provided by the C++ Standard Library that works just like a C-style array, except with extra safety and more modern functionality. 
+
+We can use the same example as above to show how to declare and use a `std::array`.
+
+```
+#include <iostream>
+#include <array>
+
+int main() {
+    // Declare a std::array of integers
+    std::array<int, 4> temps; // This creates space for 4 integers
+
+    // Initialize the array elements
+    temps[0] = 85;
+    temps[1] = 50;
+    temps[2] = 78;
+    temps[3] = 70;
+
+    // Access and print array elements
+    std::cout << "Temps: ";
+    for (int i = 0; i < 4; i++) {
+        int temp = scores[i]; // Retrieves the data at index "i"
+        std::cout << temp << " ";
+        if (temp > 80)
+            std::cout << "OVERHEATING!" << " ";
+    }
+
+    std::cout << std::endl;
+}
+```
+
+* `std::array` attempts to maintain compatibility with existing coding styles, such as the use of brackets to access variables. 
+
+* However, `std::array` helps protect against trying to access data outside the bounds of the array (i.e., trying to access element 4 (the fifth variable) in a 4-element array). 
+* `std::array` also provides **methods** (functions inside a class) to more easily manage and access the data inside the array.
+
+```
+#include <iostream>
+#include <array>
+#include <algorithm> // For using std::sort
+
+int main() {
+    // Declare and initialize a std::array of integers
+    std::array<int, 6> numbers = {7, 2, 9, 1, 5, 3};
+
+    // Access and print the array elements
+    std::cout << "Original numbers: ";
+    for (const int& num : numbers) {
+        std::cout << num << " ";
+    }
+    std::cout << std::endl;
+
+    // Using std::sort to sort the array in ascending order
+    std::sort(numbers.begin(), numbers.end());
+
+    // Access and print the sorted array elements
+    std::cout << "Sorted numbers: ";
+    for (const int& num : numbers) {
+        std::cout << num << " ";
+    }
+    std::cout << std::endl;
+
+    // Using std::array's size method
+    std::cout << "Array size: " << numbers.size() << std::endl;
+
+    // Using std::array's front and back methods
+    std::cout << "First element: " << numbers.front() << std::endl;
+    std::cout << "Last element: " << numbers.back() << std::endl;
+
+    // Using std::array's fill method
+    numbers.fill(0); // Fill the array with zeros
+
+    // Access and print the updated array elements
+    std::cout << "Updated numbers: ";
+    for (const int& num : numbers) {
+        std::cout << num << " ";
+    }
+    std::cout << std::endl;
+
+    return 0;
+}
+```
+
+In this example, we've used several methods provided by the std::array class:
+
+1. Access and Print Elements: We've used a range-based for loop (explained below) to access and print the original array elements.
+2. std::sort: We've sorted the array using the `std::sort` algorithm from the <algorithm> header.
+3. size: We've used the `size()` method to get the size of the array.
+4. front and back: We've used the `front()` and `back()` methods to access the first and last elements of the array.
+5. fill: We've used the `fill()` method to fill the array with zeros.
+
+### Range-based for loop
+
+As shown in the example above, a range-based for loop is a convenient feature in C++ that simplifies iterating (going through) through elements of a collection, such as a `std::array` (but other types work as well). It's designed to make your code more concise and easier to read when you need to perform actions on each element of a collection.
+
+Let's break down the parts.
+
+```
+for (element_type element : collection) 
+{
+    // Code to be executed for each element
+}
+```
+
+1. `element_type`: This is the variable *type* of each individual element in the collection. Each loop (or iteration) of the for loop will declare a variable of this type inside the loop to hold the current element as you go through each element in the collection.
+2. `collection` This is the collection you want to iterate over, such as an array, std::vector, std::array, or any other iterable container.
+3. The code inside the loop's block will be executed for each element in the collection. The variable you declared will hold the current element's value during each iteration.
+
+Example:
+```
+#include <iostream>
+#include <array>
+
+int main() 
+{
+    std::array<int> numbers = {1, 2, 3, 4, 5};
+
+    // Using a range-based for loop to iterate through the array
+    for (int num : numbers) 
+    {
+        std::cout << num << " "; // Print each number followed by a space
+    }
+}
+```
+
+You can also use **references** if you wish to avoid copying each variable, or if you wish to modify the variables. You can also use `const` if desired.
+
+```
+#include <iostream>
+#include <array>
+
+int main() 
+{
+    std::array<int> numbers = {1, 2, 3, 4, 5};
+
+    for (int &num : numbers) // Uses a reference
+    {
+        num++;
+    }
+
+    // numbers is now {2, 3, 4, 5, 6}
+
+    for (int const &num : numbers) // Avoids copying each variable, useful if variable is large
+    {
+        std::cout << num << " ";
+    }
+}
+```
+
+However, avoiding copying is basically pointless for integers, as these variables are small.
+
 ### Extra Resources
 For more about arrays, check [this](https://www.youtube.com/watch?v=ENDaJi08jCU&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=30) out!
 
