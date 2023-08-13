@@ -210,6 +210,7 @@ Demo::convert(3);
 demo_1.convert(3); // Same result as above
 ```
 
+### Extra Resources
 **More reading from [Microsoft Documentation](https://docs.microsoft.com/en-us/cpp/cpp/static-members-cpp?view=msvc-170) and a video from [The Cherno](https://www.youtube.com/watch?v=V-BFlMrBtqQ&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=22).**
 
 ## Inheritance, Polymorphism, and Abstract objects
