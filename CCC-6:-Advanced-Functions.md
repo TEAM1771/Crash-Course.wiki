@@ -133,4 +133,5 @@ SparkMax1771 intake{9, rev::CANSparkMax::IdleMode::kBrake, UP_POS, DOWN_POS};
 SparkMax1771 hood{5, rev::CANSparkMax::IdleMode::kCoast, Hood::MAX, Hood::DOWN};
 ```
 
+### Extra Resources
 **More information from [Geeks4Geeks](https://www.geeksforgeeks.org/default-arguments-c/)**
