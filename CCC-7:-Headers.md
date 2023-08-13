@@ -239,4 +239,4 @@ Normally, variables included into multiple C++ files with the same name would ca
 - `constexpr` variables are by default "inlined" into where they are used (the compiler replaces where the variable is being used with the actual value of the variable)
 
 ### Extra Resources
-**For more resources on headers, check out [this awesome video](https://www.youtube.com/watch?v=9RJTQmK0YPI&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=10), [Microsoft Docs](https://docs.microsoft.com/en-us/cpp/cpp/header-files-cpp?view=msvc-170), or [Geeks4Geeks](https://www.geeksforgeeks.org/header-files-in-c-cpp-and-its-uses/)**
+For more resources on headers, check out [this awesome video](https://www.youtube.com/watch?v=9RJTQmK0YPI&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=10), [Microsoft Docs](https://docs.microsoft.com/en-us/cpp/cpp/header-files-cpp?view=msvc-170), or [Geeks4Geeks](https://www.geeksforgeeks.org/header-files-in-c-cpp-and-its-uses/)
