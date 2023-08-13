@@ -118,11 +118,12 @@ Behind the scenes, an array is essentially just a group of variables stored in a
 
 ### std::array
 
-
+### Extra Resources
 For more about arrays, check [this](https://www.youtube.com/watch?v=ENDaJi08jCU&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=30) out!
 
 ## Vector
 
+### Extra Resources
 Here's a [video](https://www.youtube.com/watch?v=PocJ5jXv8No&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=46) if you want to learn more about vectors.
 
 ## Casting
@@ -131,4 +132,5 @@ Here's a [video](https://www.youtube.com/watch?v=PocJ5jXv8No&list=PLlrATfBNZ98du
 
 ### Static casts
 
+### Extra Resources
 Learn more about casting from [this video](https://www.youtube.com/watch?v=pWZS1MtxI-A&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=69) or this [website](https://en.cppreference.com/w/cpp/language/explicit_cast) for the geeks.
