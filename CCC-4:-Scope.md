@@ -129,6 +129,6 @@ namespace Navx
 }
 ```
 
-Everything having to do with Navx can simply be accessed with the “Navx::” prefix, which keeps the code easy to understand and cleaner.
+Everything having to do with Navx can simply be accessed with the `Navx::` prefix, which keeps the code easy to understand and cleaner.
 
 And that's scope!
