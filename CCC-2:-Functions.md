@@ -175,4 +175,5 @@ bool true_or_false = true;
 std::cout << true_or_false; // Outputs 1 because true is represented as 1
 ```
 
+### Extra Resources
 For more on functions, check out [this video](https://www.youtube.com/watch?v=V9zuox47zr0&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=9), or [this article from W3Schools](https://www.w3schools.com/cpp/cpp_functions.asp).
