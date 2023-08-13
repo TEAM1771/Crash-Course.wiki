@@ -253,7 +253,7 @@ int main()
 {
     std::array<int> numbers = {1, 2, 3, 4, 5};
 
-    for (int &num : numbers) // Uses a reference
+    for (int &num : numbers) // Uses references
     {
         num++;
     }
