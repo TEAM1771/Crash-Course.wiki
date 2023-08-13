@@ -55,6 +55,8 @@ Robot robot_3{3}; // This is an alternative way of intializing a variable
 ```
 ### Extra Resources
 
+If you're confused or just want to learn more, check out these resources. I especially recommend the video series.
+
 [W3Schools](https://www.w3schools.com/cpp/cpp_constructors.asp),
 [Geeks4Geeks](https://www.geeksforgeeks.org/constructors-c/),
 [Microsoft Docs](https://docs.microsoft.com/en-us/cpp/cpp/constructors-cpp?view=msvc-170),
