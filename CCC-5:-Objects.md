@@ -1,9 +1,14 @@
 # Classes and Structures
-So far, we have explored the basic variable types (`int`, `double`, `char`, `bool`, etc.), but you have probably also noticed different variable types thrown in (`units::meters_per_second_t`, `units::degree_t`, `std::string`, etc.). These are called objects, and can be either **classes** or **structures**. 
 
-**An object is essentially a way of creating a custom variable, including data and logic**
+So far, we have explored the basic variable types (`int`, `double`, `char`, `bool`, etc.), but you have probably also noticed different variable types thrown in (`units::meters_per_second_t`, `units::degree_t`, `std::string`, etc.). 
 
-A class or structure is a made in a similar way to a namespace. You begin by typing `class` or `struct`, followed by the name of the class, and enclose the contents in brackets. Unlike namespaces, classes must end in a semicolon.
+> These are called objects, and can be either **classes** or **structures**. 
+
+* An object is essentially a way of creating a custom variable, including data and logic
+
+A class or structure is a made in a similar way to a namespace. 
+* You begin by typing `class` or `struct`, followed by the name of the class, and enclose the contents in brackets. 
+* Unlike namespaces, classes must end in a semicolon.
 
 ```
 class Robot
@@ -22,7 +27,13 @@ struct Robot
 A class or struct can contain **variables** (aka **members**), as well as **functions** (sometimes called **methods** when used in a class/struct). 
 
 ## Constructor
-One function which **all** classes and structures have (*whether or not you choose to declare it*) is called the **constructor**. This does exactly what it says: constructs the object. This function is run any time you create an **instance** of the class or struct (as a variable). It has no return type, and is called the same name as the object. It can also take parameters if needed.
+
+One function/method which **all** classes and structures have (*whether or not you choose to declare it*) is called the **constructor**. 
+
+* This does exactly what it says: constructs the object. 
+* This function is run any time you create an **instance** of the class or struct (as a variable). 
+* It has no return type, and is called the same name as the object. 
+* It can also take parameters if needed.
 
 ```
 class Robot
@@ -39,21 +50,33 @@ class Robot
 
 Robot robot_1 = Robot(1); // ID = 1, prints 1
 Robot robot_2 = Robot(2); // ID = 2, prints 2
-Robot robot_3{3}; // This is an alternative way of intializing a variable of class.
+Robot robot_3{3}; // This is an alternative way of intializing a variable
                   // ID = 3, prints 3
 ```
+### Extra Resources
 
-**More reading: [W3Schools](https://www.w3schools.com/cpp/cpp_constructors.asp), [Geeks4Geeks](https://www.geeksforgeeks.org/constructors-c/), [Microsoft Docs](https://docs.microsoft.com/en-us/cpp/cpp/constructors-cpp?view=msvc-170), and [The Cherno video](https://www.youtube.com/watch?v=FXhALMsHwEY&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=24)**
+[W3Schools](https://www.w3schools.com/cpp/cpp_constructors.asp)
+
+[Geeks4Geeks](https://www.geeksforgeeks.org/constructors-c/)
+
+[Microsoft Docs](https://docs.microsoft.com/en-us/cpp/cpp/constructors-cpp?view=msvc-170)
+
+[The Cherno video](https://www.youtube.com/watch?v=FXhALMsHwEY&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=24)
+
 
 ## Visibility and Accessibility
 
-By default, any variables or functions declared in a class are **private**. This means they can only be accessed by other functions in the class. However, anything following `public: ` will be able to seen, modified, and used in other code. 
+By default, any variables or functions declared in a class are **private**. 
+
+**This means they can only be accessed by other functions in the class. **
+
+> However, anything following `public: ` will be able to seen, modified, and used in other code. 
 
 For structures, it is the other way around: everything is **public** by default, and you must use `private: ` to hide a variable or function. 
 
 Because of this difference, structures are usually used as a way of holding many public variables, while classes are typically used more often when logic and hidden variables are involved. However, both can be used interchangeably. Everything that follows in this guide applies to both classes and structs.
 
-Class functions and variables can be accessed by using the name of an **instance** of a class, followed by a `.` and the name of the variable or function.
+> Class functions and variables can be accessed by using the name of an **instance** of a class, followed by a `.` and the name of the variable or function.
 
 ```
 class Robot
@@ -83,29 +106,34 @@ class Robot
     }
 };
 
-Robot robot_1 = Robot(1, "Robosaurus"); // ID = 1, prints 1
+int main()
+{
+    Robot robot_1 = Robot(1, "Robosaurus"); // ID = 1, prints 1
 
-robot_1.ID = 2; // This won't work because "ID" is a private variable.
+    robot_1.ID = 2; // This won't work because "ID" is a private variable.
 
-robot_1.setNewID(2); // This is fine because "setNewID" is a public function.
+    robot_1.setNewID(2); // This is fine because "setNewID" is a public function.
 
-robot_1.name = "O-Bob"; // This works because "name" is a public variable
+    robot_1.name = "O-Bob"; // This works because "name" is a public variable
 
-robot_1.setNewName("MOMENTARY"); // This is also public.
+    robot_1.setNewName("MOMENTARY"); // This is also public.
+}
 ```
 
-For more on visiblity, watch [this video from The Cherno](https://www.youtube.com/watch?v=6OVQ8nh3KP0&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=29), or 
+### Extra Resources
+
+For more on visibility, watch [this video from The Cherno](https://www.youtube.com/watch?v=6OVQ8nh3KP0&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=29)
 
 ## Static in Objects
 
-The keyword `static` in C++ has 4 uses. This will talk about the use of static specifically in classes/structs, but the other 2 uses will be covered in the next guide.
+The keyword `static` in C++ has 4 uses. Right now we'll only cover the use of static specifically in classes/structs, but we'll talk more about it in chapter 7.
 
 `Static` can be used in classes to create static variables or functions, and it is used by typing `static` before the variable or function declaration.
 
-- Static variables in a class: Shared between instances of a class and can be accessed outside an instance (if public)
+- Static variables in a class: Shared between instances of a class and can be accessed without creating an instance (if public)
 - Static class functions: Can be accessed/called without creating an instance (if public)
 
-Static variables and functions can be accessed outside of an instance by using the name of the class, followed by `::` (2 colons) (the same process as accessing something in a namespace).
+Static variables and functions can be accessed outside of an instance by using the name of the class, followed by `::` (2 colons) (the same way you should access something in a namespace).
 
 ```
 class Robot
@@ -168,9 +196,11 @@ demo_1.setPrivateVar(3);
 std::cout << demo_2.getPrivateVar(); // Outputs 3
 ```
 
-The code above is an example of a common OOP format: [encapsulation](https://www.w3schools.com/cpp/cpp_encapsulation.asp) (object-oriented programming is a style of programming implemented in many programming languages including Java and C++). This involves making a private variable which can be accessed only through functions (we do not use this format, but it is useful to know if you plan on taking AP CSA).
+The code above is an example of a common OOP format: *[encapsulation](https://www.w3schools.com/cpp/cpp_encapsulation.asp)* (object-oriented programming is a style of programming implemented in many programming languages including Java and C++). This involves making a private variable which can be accessed only through functions (we do not use this format, but it is useful to know if you plan on taking AP CSA).
 
-Static functions are useful if you have some logic that can be recycled throughout all the instances of your class. They can also be used to access a private static variable outside of an instance. Static functions can only access static variables (because you wouldn't be able to access a variable that is specific to an instance of a class when calling the function from outside an instance).
+Static functions are useful if you have some logic that can be recycled throughout all the instances of your class. 
+* They can also be used to access a private static variable outside an instance. 
+* Static functions can only access static variables (because you wouldn't be able to access a variable that is specific to an instance of a class when calling the function from outside an instance).
 
 ```
 Class Demo
@@ -211,9 +241,11 @@ demo_1.convert(3); // Same result as above
 ```
 
 ### Extra Resources
+
 **More reading from [Microsoft Documentation](https://docs.microsoft.com/en-us/cpp/cpp/static-members-cpp?view=msvc-170) and a video from [The Cherno](https://www.youtube.com/watch?v=V-BFlMrBtqQ&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=22).**
 
 ## Inheritance, Polymorphism, and Abstract objects
+
 **If you have extra time, I suggest learning about the concepts of inheritance, polymorphism, and abstract classes, but these are not required for writing robot code.**
 
 - Inheritance: [W3Schools](https://www.w3schools.com/cpp/cpp_inheritance.asp/polymorphism) and [Geeks4Geeks](https://www.geeksforgeeks.org/inheritance-in-c/)
