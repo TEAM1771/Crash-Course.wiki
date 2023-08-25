@@ -76,3 +76,8 @@ The easiest way to do this is with a function included in all unit classes: `.va
 
 `angle.value();` // Returns PI/6
 
+## Extra Resources
+
+Read more about the Units library from WPILIB themselves:
+
+https://docs.wpilib.org/en/stable/docs/software/basic-programming/cpp-units.html
