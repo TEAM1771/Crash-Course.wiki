@@ -29,3 +29,13 @@ This function is run when you disable the robot. We don't usually use this funct
 
 ### DisabledPeriodic(); 
 DisabledPeriodic() is run every 20ms after the robot has been disabled. This is useful if you want to debug something while the robot is stopped (like a camera or sensor).
+
+## Extra Resources
+
+Read more about robot code templates here:
+
+https://docs.wpilib.org/en/stable/docs/software/vscode-overview/creating-robot-program.html
+
+And get a more detailed breakdown from the docs:
+
+https://github.wpilib.org/allwpilib/docs/release/cpp/classfrc_1_1_timed_robot.html
