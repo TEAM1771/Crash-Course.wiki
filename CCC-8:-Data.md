@@ -274,6 +274,39 @@ For more about arrays, check [this](https://www.youtube.com/watch?v=ENDaJi08jCU&
 
 ## Vector
 
+The one main restriction with arrays is that the size is restricted. There are many cases in which the amount of data we want to store changes. For example, if we wanted to keep track of every error message the robot issued, we would want to be able to grow/shrink the size of the container in response to how many error messages are issued.
+
+Creating and initalizing a vector is very similar to std::array
+```
+#include <vector>
+
+std::vector<int> my_vector; // Create an empty integer vector
+std::vector<string> names = {"Alice", "Bob", "Charlie"}; // Initialize a vector with values
+```
+
+Adding, accessing, and removing elements works as follows:
+```
+#include <vector>
+#include <string>
+
+std::vector<std::string> errors;
+errors.push_back("Motor 2 not detected");
+errors.push_back("Joystick unplugged");
+errors.push_back("Battery voltage low");
+
+std::string first_error = errors[0]; // Access the first element ("Motor 2 not detected")
+std::string second_error = errors.at(1); // Another way of accessing, this time the second element ("Joystick unplugged")
+auto last_error = errors.back(); // Returns a reference to the last error ("Battery voltage low")
+
+int size = errors.size(); // Size is 3
+
+numbers.pop_back(); // Removes the last error message
+
+int size = errors.size(); // Size is now 2
+```
+
+Vectors can be used essentaily the exact same as std::array and other containers in range-based for loops (explained above).
+
 ### Extra Resources
 Here's a [video](https://www.youtube.com/watch?v=PocJ5jXv8No&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=46) if you want to learn more about vectors.
 
@@ -287,7 +320,9 @@ C-Style casting, also known as "old-style casting," uses parentheses and the des
 
 ```
 double pi = 3.14159;
-int integerPi = (int)pi; // C-style casting
+int integer_pi = (int)pi; // C-style casting
+
+integer_pi is equal to 3
 ```
 
 **Risk of Data Loss**: C-style casting can lead to data loss, especially when converting between floating-point and integer types. Be cautious when using it.
@@ -298,7 +333,9 @@ Static casting is a safer and more readable alternative to C-style casting. It u
 
 ```
 double pi = 3.14159;
-int integerPi = static_cast<int>(pi); // Static casting
+int integer_pi = static_cast<int>(pi); // Static casting
+
+integer_pi is equal to 3
 ```
 
 **Advantages of Static Casting**
