@@ -305,7 +305,9 @@ numbers.pop_back(); // Removes the last error message
 int size = errors.size(); // Size is now 2
 ```
 
-Vectors can be used essentaily the exact same as std::array and other containers in range-based for loops (explained above).
+Vectors can be used essentaily the exact same as std::array and other containers in **range-based for loops** (explained above).
+
+Because of the changing size of vectors, it is **especially** important to be careful and **avoid** attempting to access elements outside the size of the array (can crash the code).
 
 ### Extra Resources
 Here's a [video](https://www.youtube.com/watch?v=PocJ5jXv8No&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=46) if you want to learn more about vectors.
