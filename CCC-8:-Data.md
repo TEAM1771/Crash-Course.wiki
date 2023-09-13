@@ -279,9 +279,32 @@ Here's a [video](https://www.youtube.com/watch?v=PocJ5jXv8No&list=PLlrATfBNZ98du
 
 ## Casting
 
+Casting is the process of converting data from one data type to another (like an integer to a double, or vise-versa).
+
 ### C-style casts (avoid)
 
-### Static casts
+C-Style casting, also known as "old-style casting," uses parentheses and the desired data type in front of the value to perform the conversion. For example:
+
+```
+double pi = 3.14159;
+int integerPi = (int)pi; // C-style casting
+```
+
+**Risk of Data Loss**: C-style casting can lead to data loss, especially when converting between floating-point and integer types. Be cautious when using it.
+
+### Static casts (recommended)
+
+Static casting is a safer and more readable alternative to C-style casting. It uses the static_cast keyword to convert between types. For example:
+
+```
+double pi = 3.14159;
+int integerPi = static_cast<int>(pi); // Static casting
+```
+
+**Advantages of Static Casting**
+
+* **Type Safety**: Static casting provides compile-time checks to catch potential errors, reducing the risk of runtime issues.
+* **Clarity**: It makes the code more readable by explicitly indicating the type conversion.
 
 ### Extra Resources
 Learn more about casting from [this video](https://www.youtube.com/watch?v=pWZS1MtxI-A&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=69) or this [website](https://en.cppreference.com/w/cpp/language/explicit_cast) for the geeks.
