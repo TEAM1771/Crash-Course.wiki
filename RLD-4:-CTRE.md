@@ -1,7 +1,7 @@
 # The CTRE Library
 Cross The Road Electronics is a FRC vendor that manufactures encoders (sensors), motors, motor controllers, and more. The CTRE library, nicknamed Phoenix (version 6) allows us to communicate with and control all their products in robot code.
 
-## Installing the library
+## Installing/including the library
 
 To install the library, refer to CTRE's [guide](https://pro.docs.ctr-electronics.com/en/latest/docs/installation/installation.html#online) to online installation.
 
