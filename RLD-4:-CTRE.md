@@ -135,7 +135,7 @@ CTRE explains how to do this [here](https://pro.docs.ctr-electronics.com/en/stab
 
 Tuner X is a great software for troubleshooting issues with CTRE devices. You can find motor controllers and sensors, see their CAN ID, adjust configurations, test the motors, and much more.
 
-The CTRE [docs](https://pro.docs.ctr-electronics.com/en/stable/docs/tuner/index.html) gives a good breakdown on the software and how to use it.
+The CTRE [docs](https://pro.docs.ctr-electronics.com/en/stable/docs/tuner/index.html) give a good breakdown on the software and how to use it.
 
 ## Documentation
 
