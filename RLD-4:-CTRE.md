@@ -138,6 +138,21 @@ Each TalonFX contains a set of settings that can modified either through Tuner X
 
 You can also set limits on how much power the motor can apply, adjust PID tuning values, and much more.
 
+To set these configuration options, create a configs::TalonFXConfiguration variable
+```
+ctre::phoenix6::configs::TalonFXConfiguration CONFIGS{};
+```
+
+Each configuration option include a variety of member variables corresponding to configurations you can change.
+
+![](https://github.com/TEAM1771/Crash-Course/blob/master/resources/ctre config.gif)
+
+To apply the configuration, run the GetConfigurator() function on the talon_fx variable, followed by .Apply("config name")
+
+```
+talon_fx->GetConfigurator().Apply(CONFIGS);
+```
+
 ```
 // Constants/CONAVATOR.hpp - we like to keep all constant (known) values in a Constants folder under include/
 #pragma once
@@ -150,8 +165,8 @@ namesapce CONAVATOR // Namespaces dedicated to constants are all caps
     
     using namespace ctre::phoenix6;
 
-    configs::TalonFXConfiguration const CONFIG =
-        []()
+    configs::TalonFXConfiguration const CONFIG = 
+        []() // This is called a lambda (temp function) that runs when initalizing this variable to set each setting appropiately
     {
         configs::TalonFXConfiguration falcon_config{};
         falcon_config.MotorOutput.NeutralMode = signals::NeutralModeValue::Coast;
@@ -206,14 +221,12 @@ Here's their [guide](https://pro.docs.ctr-electronics.com/en/stable/docs/api-ref
 
 A CANCoder is a magnetic encoder that is used to measure the rotation of a mechanism (i.e., the rotation of each swerve module).
 
-A CANCoder is initialized in code in a very similar manner to the TalonFX above. 
+A CANCoder is initialized and configured in code in a very similar manner to the TalonFX above. 
 
 // Example
 ```
 
 ```
-
-### How to use it:
 
 CANCoders are often used as an external sensor to a TalonFX controller, such as is the case with swerve modules.
 
