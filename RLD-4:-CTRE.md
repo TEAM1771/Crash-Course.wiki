@@ -145,7 +145,7 @@ ctre::phoenix6::configs::TalonFXConfiguration CONFIGS{};
 
 Each configuration option include a variety of member variables corresponding to configurations you can change.
 
-![](https://github.com/TEAM1771/Crash-Course/blob/master/resources/ctre config.gif)
+![](https://github.com/TEAM1771/Crash-Course/blob/master/resources/talonfx-config.gif)
 
 To apply the configuration, run the GetConfigurator() function on the talon_fx variable, followed by .Apply("config name")
 
