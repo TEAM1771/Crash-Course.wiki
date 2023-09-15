@@ -69,6 +69,48 @@ if (need_to_reverse)
 
 Both solutions (using and not using structure bindings) are valid, and there are situations where one makes more sense (especially if there are a lot of variables in that struct).
 
+## Enums
+
+**Enums** are essentially just integers assigned a custom name - very similar to constexpr variables.
+
+They are useful for giving seemingly meaningless numbers a much more understandable name.
+```
+enum PS5BUTTONS
+{
+    LEFT_BUMPER = 5,
+    RIGHT_BUMPER = 6,
+    LEFT_TRIGGER = 7,
+    RIGHT_TRIGGER = 8,
+    ...
+};
+```
+
+They are also useful when a function might have multiple modes.
+
+```
+enum class GamePiece
+{
+    CONE, // Assigning a number is not required, this deafults to CONE = 0
+    CUBE, // this defaults to CUBE = 1
+    NEITHER // NEITHER = 2
+};
+
+void scoreGamePiece(GamePiece piece)
+{
+    if (piece == GamePiece::CONE)
+        ...
+    else if (piece == GamePiece::CUBE)
+        ...
+    else
+        ...
+}
+```
+
+`enum class` is the newer and recommended version of `enum` because it is safer to use (doesn't implicitely convert to `int`)
+Read more about that [here](https://stackoverflow.com/questions/18335861/why-is-enum-class-preferred-over-plain-enum).
+
+Learn more about enums from [this video](https://www.youtube.com/watch?v=x55jfOd5PEE).
+
 ## Arrays
 
 Now, what about storing **a lot of** related data/variables together? 
