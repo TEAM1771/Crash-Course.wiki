@@ -6,7 +6,9 @@ Cross The Road Electronics is a FRC vendor that manufactures encoders (sensors),
 To install the library, refer to CTRE's [guide](https://pro.docs.ctr-electronics.com/en/latest/docs/installation/installation.html#online) to online installation.
 
 To use the library in code, you still need one more step. In each file you use it, type
-`#include <ctre/phoenix6>`
+`#include <ctre/phoenix6/"device".hpp>`
+
+Where `device` can be TalonFX, CANcoder, etc.
 
 ## TalonFX (controls Falcon motors)
 
@@ -14,17 +16,19 @@ To use the library in code, you still need one more step. In each file you use i
 
 ### Connecting (initalizing variable in code)
 
-In **theory**, connecting to a TalonFX motor controller is as simple as creating a variable with the correct type and passing in the CAN ID 
+In **theory**, connecting to a TalonFX motor controller is as simple as creating a variable with the correct type and passing in the CAN ID, as well as the name of the CAN network the device is on.
 
-> The CAN ID is the address of the motor on the network with all other motor controllers and encoders.
+The CAN ID is the address of the motor on the network with all other motor controllers and encoders.
 
 > If you don't know the CAN ID of a CTRE, the Tuner X software can show you each device on the network and information such as ID and configurations and is also useful for testing (more on that in the Tuner X section below).
+
+The CAN network name can either be "rio" (a blank string defaults to "rio" as well) if the device is connected to the CAN network running through the RoboRIO, or it can be the name set to the [CANivore](https://pro.docs.ctr-electronics.com/en/stable/docs/canivore/canivore-intro.html) that the device is hooked up to. This name can also be checked in Tuner X.
 
 As an example:
 ```
 constexpr int CAN_ID = 3;
 
-ctre::phoenix6::motorcontrol::can::TalonFX talon_fx{CAN_ID};
+ctre::phoenix6::motorcontrol::can::TalonFX talon_fx{CAN_ID, "rio"};
 ```
 
 
@@ -35,7 +39,7 @@ If you put the talon_fx variable in the body of a file (outside any class or fun
 For example, if you make a class titled “Drivetrain” that initializes each TalonFX variable in the class's constructor, and then create an instance of the class (variable with the class's type) in the Robot class, then this code works:
 ```
 // Drivetrain.hpp
-#include <ctre/phoenix6>
+#include <ctre/phoenix6/TalonFX.hpp>
 class Drivetrain
 {
 using namespace ctre::phoenix6;
@@ -47,9 +51,9 @@ private:
 public:
     Drivetrain()
     {
-    falcon_1 = motorcontrol::can::TalonFX{1};
+    falcon_1 = motorcontrol::can::TalonFX{1, "CANivore"};
     ...
-    falcon_4 = motorcontrol::can::TalonFX{4};
+    falcon_4 = motorcontrol::can::TalonFX{4, "CANivore"};
     }
 }
 
@@ -77,8 +81,51 @@ Instead, we create a pointer that on code start is not initialized (points to no
 
 Then, we create a seperate init() function that actually initalizes (connects) the TalonFX variable, and we call this init() function in the constructor for Robot, aka Robot().
 
-// example copied from code
 ```
+// Constants/CONAVATOR.hpp - we like to keep all constant (known) values in a Constants folder under include/
+#pragma once
+
+#include <ctre/phoenix6/TalonFX.hpp>
+namesapce CONAVATOR // Namespaces dedicated to constants are all caps
+{
+    constexpr auto CAN_ID = 7;
+    constexpr auto CAN_BUS = "Raptor"; // Name of CANivore
+    ...
+}
+
+// Conavator.hpp
+#pragma once
+
+#include "Constants/CONAVATOR.hpp"
+
+namespace Conavator
+{
+    void init();
+    ...
+}
+
+
+// Conavator.cpp
+#include "Conavator.hpp"
+
+static std::unique_ptr<ctre::phoenix6::hardware::TalonFX> wheelie;
+
+using namespace CONAVATOR;
+
+void Conavator::init()
+{
+    wheelie = std::make_unique<ctre::phoenix6::hardware::TalonFX>(CAN_ID, CAN_BUS);
+    ...
+}
+
+// Robot.cpp
+#include "Conavator.hpp"
+
+Robot::Robot()
+{
+    Conavator::init();
+    ...
+}
 
 ```
 
