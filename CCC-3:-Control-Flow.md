@@ -2,7 +2,7 @@
 
 If you've ever read some code, you've probably seen control statements like `if`, `else`, `for`, or `while`. 
 
-* “Control structures” (formed from control statements) make up the basis of logic in code. 
+* “Control flow structures” (formed from control statements) make up the basis of logic in code. 
 * They are called control structures because they affect the “control flow,” or the order in which the code “flows” or executes. 
 > Normally, the control flow begins at the top of the main function and "flows" down.
 
