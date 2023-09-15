@@ -210,7 +210,7 @@ controls::DutyCycleOut request{0.0};
 talon_fx.SetRequest(request);
 ```
 
-For more examples, check out CTRE's [guide](https://pro.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/device-specific/talonfx/open-loop-requests.html) to “Open-Loop Control”.
+For more examples, check out CTRE's [guide to “Open-Loop Control”](https://pro.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/device-specific/talonfx/open-loop-requests.html).
 
 More advanced PID based controls include Position and Velocity.
 
