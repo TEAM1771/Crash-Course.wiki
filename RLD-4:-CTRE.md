@@ -12,6 +12,8 @@ To use the library in code, you still need one more step. In each file you use i
 
 **TalonFX** refers to the integrated motor controller found on Falcon motors.
 
+### Connecting (initalizing variable in code)
+
 In **theory**, connecting to a TalonFX motor controller is as simple as creating a variable with the correct type and passing in the CAN ID 
 
 > The CAN ID is the address of the motor on the network with all other motor controllers and encoders.
@@ -26,7 +28,9 @@ ctre::phoenix6::motorcontrol::can::TalonFX talon_fx{CAN_ID};
 ```
 
 
-Unfortunately, this example code only works if you initialize the variable after the Robot class is initialized, because the TalonFX class relies on some functionality in WPILib that only works once the Robot class is running and connected to the robot.
+**Unfortunately**, this example code only works if you initialize the variable **after** the Robot class is initialized.
+
+If you put the talon_fx variable in the body of a file (outside any class or function), it will try to connect to the motor controller before the code has finished connecting to the RoboRIO and will result in a code crash.
 
 For example, if you make a class titled “Drivetrain” that initializes each TalonFX variable in the class's constructor, and then create an instance of the class (variable with the class's type) in the Robot class, then this code works:
 ```
@@ -65,15 +69,73 @@ public:
 }
 ```
 
-TalonFX is a very powerful controller that has a lot of functionality
+In practice, we frequently use a style of programming called procedural that shys away from classes when deemed unnecessary. 
 
-### How to use it:
+This style typically results in cleaner code, however, initialization cannot be handled as smoothly as with classes.
+
+Instead, we create a pointer that on code start is not initialized (points to nothing). 
+
+Then, we create a seperate init() function that actually initalizes (connects) the TalonFX variable, and we call this init() function in the constructor for Robot, aka Robot().
+
+// example copied from code
+```
+
+```
+
+### Configuring TalonFX
+
+Each TalonFX contains a set of settings that can modified either through Tuner X or through code.
+
+> For example, you can set the IdleMode of the controller to be Coast or Break. 
+> Coast will allow the motor to spin freely, while break will attempt to resist movement.
+
+You can also set limits on how much power the motor can apply, adjust PID tuning values, and much more.
+
+CTRE's [guide](https://pro.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/configuration.html) explains in more detail this process.
+
+### Running TalonFX
+
+The TalonFX is a very powerful motor controller with many control options.
+
+The simplest is called DutyCycle, and you simply provide a percentage to run the motor at between -1 and 1 (full reverse and full forward, with 0 being stop).
+
+```
+using namespace ctre::phoenix6;
+
+controls::DutyCycleOut request{0.0};
+
+talon_fx.SetRequest(request);
+```
+
+For more examples, check out CTRE's [guide](https://pro.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/device-specific/talonfx/open-loop-requests.html) to “Open-Loop Control”.
+
+More advanced PID based controls include Position and Velocity.
+
+CTRE does a great job explaining how these modes works, and what each variable you can tune does.
+Here's their [guide](https://pro.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/device-specific/talonfx/closed-loop-requests.html).
 
 ## CANCoder
 
+A CANCoder is a magnetic encoder that is used to measure the rotation of a mechanism (i.e., the rotation of each swerve module).
+
+A CANCoder is initialized in code in a very similar manner to the TalonFX above. 
+
+// Example
+```
+
+```
+
 ### How to use it:
 
+CANCoders are often used as an external sensor to a TalonFX controller, such as is the case with swerve modules.
+
+CTRE explains how to do this [here](https://pro.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/device-specific/talonfx/remote-sensors.html).
+
 ## Tuner X
+
+Tuner X is a great software for troubleshooting issues with CTRE devices. You can find motor controllers and sensors, see their CAN ID, adjust configurations, test the motors, and much more.
+
+The CTRE [docs](https://pro.docs.ctr-electronics.com/en/stable/docs/tuner/index.html) gives a good breakdown on the software and how to use it.
 
 ## Documentation
 
