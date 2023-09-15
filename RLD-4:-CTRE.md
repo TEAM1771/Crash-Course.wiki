@@ -138,6 +138,47 @@ Each TalonFX contains a set of settings that can modified either through Tuner X
 
 You can also set limits on how much power the motor can apply, adjust PID tuning values, and much more.
 
+```
+// Constants/CONAVATOR.hpp - we like to keep all constant (known) values in a Constants folder under include/
+#pragma once
+
+#include <ctre/phoenix6/TalonFX.hpp>
+namesapce CONAVATOR // Namespaces dedicated to constants are all caps
+{
+    constexpr auto CAN_ID = 7;
+    constexpr auto CAN_BUS = "Raptor"; // Name of CANivore
+    
+    using namespace ctre::phoenix6;
+
+    configs::TalonFXConfiguration const CONFIG =
+        []()
+    {
+        configs::TalonFXConfiguration falcon_config{};
+        falcon_config.MotorOutput.NeutralMode = signals::NeutralModeValue::Coast;
+        falcon_config.Slot0.kV = 0.302;
+        falcon_config.Slot0.kP = 0;
+        falcon_config.Slot1.kP = 4;
+        falcon_config.ClosedLoopRamps.DutyCycleClosedLoopRampPeriod = 0.01;
+        falcon_config.Feedback.SensorToMechanismRatio = 30;
+        return falcon_config;
+    }();
+    ...
+}
+
+// Conavator.cpp
+#include "Conavator.hpp"
+
+static std::unique_ptr<ctre::phoenix6::hardware::TalonFX> wheelie;
+
+using namespace CONAVATOR;
+
+void Conavator::init()
+{
+    wheelie = std::make_unique<ctre::phoenix6::hardware::TalonFX>(CAN_ID, CAN_BUS);
+    wheelie->GetConfigurator().Apply(CONFIG);
+}
+```
+
 CTRE's [guide](https://pro.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/configuration.html) explains in more detail this process.
 
 ### Running TalonFX
