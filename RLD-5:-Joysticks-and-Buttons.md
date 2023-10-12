@@ -46,11 +46,11 @@ if (driver_controller.GetRawButton(1))
 }
 ```
 
-# PS4/PS5 Controller
+# Controllers
 
-You might have noticed that there would be a lot of copy-pasting if you wanted to check a button in multiple different places in code. Plus, every time you wanted to use a new button, you would need to look up the number that maps to that button that controller.
+You might have noticed that frc::Joystick's don't seem like they would be a good fit for modern game controllers. First, there would be a lot of copy-pasting if you wanted to check a button in multiple different places in code. Plus, every time you wanted to use a new button, you would need to look up the number that maps to that button that controller. Additionally, controllers usually have multiple joysticks, as well as triggers, buttons, etc.
 
-Thankfully, WPILib has included a XboxController and PS4Controller class that are better suited to the types of controllers we comonly use.
+Thankfully, WPILib has included a XboxController and PS4Controller class that are better suited to the types of controllers we commonly use.
 
 ```
 #include <frc/PS4Controller.h>
