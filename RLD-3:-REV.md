@@ -116,7 +116,6 @@ Once you have obtained the PIDController object, you can use the .SetReference(d
 ControlType can be Position, Velocity, or even Voltage, Current or Duty Cycle. SmartMotion and SmartVelocity are designed for smoother control with acceleration limits, however they have issues and can be unreliable.
 
 
-
 ## Documentation
 
 Just like WPILib, REV has 2 libraries.
