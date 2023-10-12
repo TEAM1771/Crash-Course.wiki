@@ -1,6 +1,6 @@
 Getting data from driver controllers is essential for controlling robots. 
 
-# frc::Joystick
+# Generic frc::Joystick
 
 The joystick class refers to any type of controller/joystick and can be included as follows:
 
@@ -12,7 +12,7 @@ Initialize Joystick:
 Declare a joystick object to interface with your driver station's game controller.
 
 ```
-frc::Joystick ps5{0};  // Replace '0' with the USB port number of your controller which can be found in DriverStation
+frc::Joystick joystick{0};  // Replace '0' with the USB port number of your controller which can be found in DriverStation
 ```
 
 ## Accessing Joystick values
@@ -20,25 +20,24 @@ frc::Joystick ps5{0};  // Replace '0' with the USB port number of your controlle
 Getting data directly from the joysticks is very simple.
 
 ```
-frc::Joystick ps5{0};
+frc::Joystick joystick{0};
 
-double x_joy = ps5.GetX(); // Refers to the left/right of left joystick on the ps5 controler
-double y_joy = -ps5.GetY(); // Refers to the up/down of left joystick on the ps5 controller
-// We invert the y value because we want down to be -1 and up to be 1 (wpilib gives the opposite)
+double x_joy = joystick.GetX(); // Refers to the left/right of joystick
+double y_joy = joystick.GetY(); // Refers to the up/down of josytick
 ```
 
 # Buttons
 To access button states, you can use the GetRawButton method on the joystick object. For example, to check if button 1 (A button on an Xbox controller) is pressed, you can use:
 
 ```
-bool is_button_pressed = driverController.GetRawButton(1);
+bool is_button_pressed = driver_controller.GetRawButton(1); // You can check which number refers to which button using DriverStation
 ```
 
 Respond to Button Press:
 You can use the button states to trigger actions in your robot code. For example, to control a motor when button 1 is pressed, you might do something like this in your robot's TeleopPeriodic method:
 
 ```
-if (driverController.GetRawButton(1)) 
+if (driver_controller.GetRawButton(1)) 
 {
     // Perform an action, e.g., start a motor
 } else 
@@ -47,37 +46,22 @@ if (driverController.GetRawButton(1))
 }
 ```
 
-## Buttons as variables
+# PS4/PS5 Controller
 
-To instead refer to buttons are variables (reduces repeated code), we have written a simple "JoystickButton" wrapper class.
+You might have noticed that there would be a lot of copy-pasting if you wanted to check a button in multiple different places in code. Plus, every time you wanted to use a new button, you would need to look up the number that maps to that button that controller.
 
-```
-class JoystickButton
-{
-    frc::GenericHID &stick_;
-    int const button_;
-
-public:
-    JoystickButton(frc::GenericHID &, int button);
-    [[nodiscard]] operator bool() const { return stick_.GetRawButton(button_); }
-
-    [[nodiscard]] bool isButtonPressed() const;
-    bool hasButtonBeenPressed();
-    bool hasButtonBeenReleased();
-};
-```
-
-To initialize a button:
-```
-frc::Joystick ps5{0};
-
-JoystickButton triangle{ps5, 4};
-```
-
-Now, in a function like TeleopPeriodic(), you can directly refer to this button.
+Thankfully, WPILib has included a XboxController and PS4Controller class that are better suited to the types of controllers we comonly use.
 
 ```
-if(triangle.isButtonPressed())
+#include <frc/PS4Controller.h>
+
+frc::PS4Controller ps4{0};
+```
+
+Now, in a function like TeleopPeriodic(), you can directly refer to the buttons on the controller.
+
+```
+if(ps4.GetTriangleButton())
 {
     // Run a motor
 }
@@ -87,29 +71,13 @@ else
 }
 ```
 
+You can also check the various different joysticks/triggers on the controller.
 
-## Button Mapping:
-Make sure you understand the button mapping of your specific controller. The button numbers (1, 2, 3, etc.) correspond to the physical buttons on your controller and may vary depending on the controller type.
-
-This can be easily represented in code using an enum:
 ```
-enum PS5BUTTONS
-{
-    LEFT_BUMPER = 5,
-    RIGHT_BUMPER = 6,
-    LEFT_TRIGGER = 7,
-    RIGHT_TRIGGER = 8,
-    TRIANGLE = 4,
-    CIRCLE = 3,
-    SQUARE = 1,
-    X = 2,
-    SHARE = 9,
-    OPTIONS = 10,
-    LEFT_JOYSTICK = 11,
-    RIGHT_JOYSTICK = 12
-};
+double left_x = driver.GetLeftX(); // Left/right on the left joystick
+double right_y = driver.GetRightY(); // Up/down on the right joystick
 
-inline JoystickButton triangle{ps5, TRIANGLE};
+double right_trigger = driver.GetR2Axis();
 ```
 
 # Extra Resources
