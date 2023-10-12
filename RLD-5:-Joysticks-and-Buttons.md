@@ -12,10 +12,20 @@ Initialize Joystick:
 Declare a joystick object to interface with your driver station's game controller.
 
 ```
-frc::Joystick driverController{0};  // Replace '0' with the USB port number of your controller which can be found in DriverStation
+frc::Joystick ps5{0};  // Replace '0' with the USB port number of your controller which can be found in DriverStation
 ```
 
 ## Accessing Joystick values
+
+Getting data directly from the joysticks is very simple.
+
+```
+frc::Joystick ps5{0};
+
+double x_joy = ps5.GetX(); // Refers to the left/right of left joystick on the ps5 controler
+double y_joy = -ps5.GetY(); // Refers to the up/down of left joystick on the ps5 controller
+// We invert the y value because we want down to be -1 and up to be 1 (wpilib gives the opposite)
+```
 
 # Buttons
 To access button states, you can use the GetRawButton method on the joystick object. For example, to check if button 1 (A button on an Xbox controller) is pressed, you can use:
