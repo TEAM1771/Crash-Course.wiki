@@ -109,7 +109,12 @@ rev::CANSparkMax spark_max{1, rev::CANSparkMaxLowLevel::MotorType::kBrushless};
 rev::SparkMaxPIDController pid = spark_max.GetPIDController();
 ```
 
-Once you have obtained the PIDController object, you can use the .SetReference() function to set your target.
+Once you have obtained the PIDController object, you can use the .SetReference(double value, rev::ControlType ctrl) function to set your target.
+
+![](https://github.com/TEAM1771/Crash-Course/blob/master/resources/rev-cansparkmax-position-pid.gif)
+
+ControlType can be Position, Velocity, or even Voltage, Current or Duty Cycle. SmartMotion and SmartVelocity are designed for smoother control with acceleration limits, however they have issues and can be unreliable.
+
 
 
 ## Documentation
