@@ -38,7 +38,59 @@ rev::CANSparkMax upper{8, rev::CANSparkMaxLowLevel::MotorType::kBrushless};
 
 ### Customizing settings
 
-WIP
+Customizing settings (such as PID tuning, current and output limits, and position limits (to avoid exceeding range of motion)) can be done either through the REV Hardware Client or through code. 
+
+> The Hardware Client is recommended for quick on-the-fly customizations while tuning, but it is then recommended you hard-code the settings through code so that the settings persist even if motor controller needs to be swapped. 
+You never know when a controller might die and lose its settings.
+
+In code, settings relating to the motor itself can be set using functions on the CANSparkMax object
+
+```
+static rev::CANSparkMax pivot{
+    PIVOT::CAN_ID,
+    rev::CANSparkMaxLowLevel::MotorType::kBrushless};
+
+void Intake::init()
+{
+    pivot.SetSmartCurrentLimit(40); // restricts the amount of current (in amps) that the motor can use
+    pivot.SetClosedLoopRampRate(0.2); // limits how fast the motor can apply power (eliminates very hard jerks)
+}
+```
+
+PID tuning settings need to be applied to the PIDController object
+
+```
+static auto pivot_pid = pivot.GetPIDController();
+
+void Intake::init()
+{
+    pivot_pid.SetP(0.02);
+    pivot_pid.SetOutputRange(-0.5, 0.5); // restricts the amount of power the motor can apply (slows it down)
+}
+```
+
+Encoder settings need to be applied to the SparkMaxRelativeEncoder object
+
+```
+static auto pivot_encoder = pivot.GetEncoder();
+
+void Intake::init()
+{
+    // PIVOT DEG PER MOTOR ROTATION is a factor determined through math that accounts for various
+    // gearing ratios between the motor and the actual system (intake pivot) it controls
+
+    // By calculating this value, we can just tell the motor to go to 0deg or 90deg without needing to worry about gear ratios.
+    pivot_encoder.SetPositionConversionFactor(PIVOT::PIVOT_DEG_PER_MOTOR_ROTATION.value());
+}
+```
+
+To save the settings between reboots, "burn" them to the "flash" (memory) on the controller
+
+```
+pivot.burnFlash();
+```
+
+These are just a few examples of settings you can apply. Check the [REV docs](https://codedocs.revrobotics.com/cpp/classrev_1_1_c_a_n_spark_max) for more.
 
 ### Running a SparkMax's motor
 
@@ -50,7 +102,15 @@ The idea is very simple: the function takes in an `int` value between `-1` and `
 
 ### Advanced Functionality
 
-WIP
+More advanced control of a SparkMax's motor (targeting a position or velocity) can be done using the PIDController variable in code.
+
+```
+rev::CANSparkMax spark_max{1, rev::CANSparkMaxLowLevel::MotorType::kBrushless};
+rev::SparkMaxPIDController pid = spark_max.GetPIDController();
+```
+
+Once you have obtained the PIDController object, you can use the .SetReference() function to set your target.
+
 
 ## Documentation
 
