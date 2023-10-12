@@ -12,7 +12,7 @@ Initialize Joystick:
 Declare a joystick object to interface with your driver station's game controller.
 
 ```
-frc::Joystick driverController{0};  // Replace '0' with the USB port number of your controller
+frc::Joystick driverController{0};  // Replace '0' with the USB port number of your controller which can be found in DriverStation
 ```
 
 ## Accessing Joystick values
