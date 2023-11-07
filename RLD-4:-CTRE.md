@@ -10,11 +10,11 @@ To use the library in code, you still need one more step. In each file you use i
 
 Where `device` can be TalonFX, CANcoder, etc.
 
-## TalonFX (controls Falcon motors)
+# TalonFX (controls Falcon motors)
 
 **TalonFX** refers to the integrated motor controller found on Falcon motors.
 
-### Connecting (initalizing variable in code)
+## Connecting (initalizing variable in code)
 
 Connecting to a TalonFX motor controller is as simple as creating a variable with the correct type and passing in the CAN ID, as well as the name of the CAN network the device is on.
 
@@ -31,7 +31,7 @@ constexpr int CAN_ID = 3;
 ctre::phoenix6::motorcontrol::can::TalonFX talon_fx{CAN_ID, "rio"};
 ```
 
-### Configuring TalonFX
+## Configuring TalonFX
 
 Each TalonFX contains a set of **settings** that can modified either through Tuner X or through code.
 
@@ -97,7 +97,46 @@ void Conavator::init()
 
 CTRE's [guide](https://pro.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/configuration.html) explains in more detail this process.
 
-### Running TalonFX
+### Setting up units correctly - Gear Ratios and Rotations to Meters
+
+**The encoder in TalonFXs (and other devices) records the number of rotations the motor has seen since boot.**
+
+For example, the line `talonfx.GetPosition().GetValue()` will return a units::turn_t variable, which is the number of rotations of the motor. If you spun the motor twice, this number would be 2_tr (2 rotations).
+
+Similarly, the line `talonfx.GetVelocity().GetValue()` will return a units::turns_per_second_t variable, which is the number of rotations per second of the motor. If you spun the motor three times in one second, the value would be 3.
+
+**However, typically this number is not very useful to us in the context of robotic systems.**
+
+For example, it would be much more helpful for the driving motors to return a Velocity representing the speed of the wheel, or the arm motors to return a Position representing the postiion of the arm in degrees. 
+
+Also, the same logic applies when controlling motors. It is much easier to tell a driving motor to go to 5 f/s than having to calcualate the motor speed each time you wanted to change speed.
+
+Luckily, the Phoenix library provides us with a way to do just that: Conversion Ratios. 
+
+You can change two ratios:
+* the MotorToSensorRatio (if you are using an external sensor, like a CANCoder on a SwerveModule), 
+* or the SensorToMechanismRatio (the number of rotations of the sensor (aka motor shaft) to rotate the mechanism once)
+
+If the motor is attached to a 27:1 gear system, this means for every 27 rotations of the motor, the system will rotate once.
+(the specific ratio of your system can found using CAD or robot inspection: talk to your design/engineering team)
+So, if you have a simple system on a 27:1 gear ratio, you would configure your motor like so:
+
+```
+ctre::phoenix6::configs::TalonFXConfiguration talon_config{};
+talon_config.Feedback.SensorToMechanismRatio = 27;
+
+talonfx.GetConfigurator().Apply(falcon_config);
+```
+
+Now, if you spin the motor 27 times, or the final system 1 time, the reported position will be 1_tr.
+
+For a drivetrain system, it might be more helpful to represent position/velocity in terms of meters/feet instead of rotations.
+
+For example:
+```
+
+
+## Running TalonFX
 
 The TalonFX is a very powerful motor controller with many control options.
 
@@ -131,7 +170,7 @@ void SlideDrive::drive(units::meters_per_second_t const x_speed)
 CTRE does a great job explaining how these modes works, and what each variable you can tune does.
 Here's their [guide](https://pro.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/device-specific/talonfx/closed-loop-requests.html).
 
-### Recieving Telemetry Data
+## Recieving Telemetry Data
 
 Motor controllers not only allow controlling a motor, but also provide feedback in the form of data.
 
@@ -199,7 +238,7 @@ units::degree_t Arm::getBoomPos()
 
 For more detail on how you can use Signal Values, [check out what CTRE has to say](https://pro.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/status-signals.html). 
 
-## CANCoder
+# CANCoder
 
 A CANCoder is a magnetic encoder that is used to measure the rotation of a mechanism (i.e., the rotation of each swerve module).
 
