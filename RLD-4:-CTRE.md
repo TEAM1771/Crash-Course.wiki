@@ -52,7 +52,7 @@ Each configuration option include a variety of member variables corresponding to
 To apply the configuration, run the `GetConfigurator()` function on the talon_fx variable, followed by `.Apply("config name")`
 
 ```
-talon_fx->GetConfigurator().Apply(CONFIGS);
+talon_fx.GetConfigurator().Apply(CONFIGS);
 ```
 
 ```
@@ -85,14 +85,13 @@ namesapce CONAVATOR // Namespaces dedicated to constants are all caps
 // Conavator.cpp
 #include "Conavator.hpp"
 
-static std::unique_ptr<ctre::phoenix6::hardware::TalonFX> wheelie;
-
 using namespace CONAVATOR;
+
+static ctre::phoenix6::hardware::TalonFX wheelie{CAN_ID, CAN_BUS};
 
 void Conavator::init()
 {
-    wheelie = std::make_unique<ctre::phoenix6::hardware::TalonFX>(CAN_ID, CAN_BUS);
-    wheelie->GetConfigurator().Apply(CONFIG);
+    wheelie.GetConfigurator().Apply(CONFIG);
 }
 ```
 
@@ -125,7 +124,7 @@ void SlideDrive::drive(units::meters_per_second_t const x_speed)
 
     // FOC control is a specical way of controlling a motor that results in ~15% greater peak power.
     auto driver_controller = ctre::phoenix6::controls::VelocityDutyCycle(rot_vel).WithEnableFOC(true);
-    driver->SetControl(driver_controller);
+    driver.SetControl(driver_controller);
 }
 ```
 
@@ -176,27 +175,25 @@ You must use `.Refresh()` to get the latest value
 #include "Constants/ARM.hpp"
 #include <ctre/phoenix6/TalonFX.hpp>
 
-static std::unique_ptr<ctre::phoenix6::hardware::TalonFX> boom, stick;
+using namespace ARM; // contains constants such as CAN ids and CAN bus name
+
+static ctre::phoenix6::hardware::TalonFX boom{BOOM_CAN_ID, CAN_BUS};
+static ctre::phoenix6::hardware::TalonFX stick{STICK_CAN_ID, CAN_BUS};
 static ctre::phoenix6::StatusSignal<units::turn_t> *boom_pos_getter, *stick_pos_getter;
 
 void Arm::init()
 {
-    using namespace ARM; // contains constants such as CAN ids and CAN bus name
+    boom.GetConfigurator().Apply(BOOM::CONFIGS);
+    stick.GetConfigurator().Apply(STICK::CONFIGS);
 
-    boom = std::make_unique<hardware::TalonFX>(BOOM_CAN_ID, CAN_BUS);
-    stick = std::make_unique<hardware::TalonFX>(STICK_CAN_ID, CAN_BUS);
-
-    boom->GetConfigurator().Apply(BOOM::CONFIGS);
-    stick->GetConfigurator().Apply(STICK::CONFIGS);
-
-    boom_pos_getter = &boom->GetPosition();
-    stick_pos_getter = &stick->GetPosition();
+    boom_pos_getter = &boom.GetPosition();
+    stick_pos_getter = &stick.GetPosition();
 }
 
 units::degree_t Arm::getBoomPos()
 {
-    boom_pos_getter->Refresh();
-    return units::degree_t{boom_pos_getter->GetValue().value()};
+    boom_pos_getter.Refresh();
+    return units::degree_t{boom_pos_getter.GetValue().value()};
 }
 ```
 
