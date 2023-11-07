@@ -16,7 +16,7 @@ Where `device` can be TalonFX, CANcoder, etc.
 
 ### Connecting (initalizing variable in code)
 
-In **theory**, connecting to a TalonFX motor controller is as simple as creating a variable with the correct type and passing in the CAN ID, as well as the name of the CAN network the device is on.
+Connecting to a TalonFX motor controller is as simple as creating a variable with the correct type and passing in the CAN ID, as well as the name of the CAN network the device is on.
 
 The **CAN ID** is the address of the motor on the network with all other motor controllers and encoders.
 
@@ -29,104 +29,6 @@ As an example:
 constexpr int CAN_ID = 3;
 
 ctre::phoenix6::motorcontrol::can::TalonFX talon_fx{CAN_ID, "rio"};
-```
-
-
-**Unfortunately**, this example code only works if you initialize the variable **after** the Robot class is initialized.
-
-If you put the talon_fx variable in the body of a file (outside any class or function), it will try to connect to the motor controller before the code has finished connecting to the RoboRIO and will result in a **code crash.**
-
-For example, if you make a class titled “Drivetrain” that initializes each TalonFX variable in the class's constructor, and then create an instance of the class (variable with the class's type) in the Robot class, then this code works:
-```
-// Drivetrain.hpp
-#include <ctre/phoenix6/TalonFX.hpp>
-class Drivetrain
-{
-using namespace ctre::phoenix6;
-
-private:
-    motorcontrol::can::TalonFX falcon_1;
-    ...
-    motorcontrol::can::TalonFX falcon_4;
-public:
-    Drivetrain()
-    {
-    falcon_1 = motorcontrol::can::TalonFX{1, "CANivore"};
-    ...
-    falcon_4 = motorcontrol::can::TalonFX{4, "CANivore"};
-    }
-}
-
-// Robot.hpp
-
-#include "Drivetrain.hpp"
-
-class Robot
-{
-private:
-    Drivetrain drivetrain{}; // Initalizes the drivetrain variable, which then initializes/connects to each TalonFX
-public:
-    Robot();
-    void RobotInit() override;
-    void RobotPeriodic() override;
-    ...
-}
-```
-
-In practice, we frequently use a style of programming called **procedural** that shys away from classes when deemed unnecessary. 
-
-This style typically results in cleaner code, however, initialization cannot be handled as smoothly as with classes.
-
-Instead, we create a **pointer** that on code start is not initialized (points to nothing). 
-
-Then, we create a seperate init() function that actually initalizes (connects) the TalonFX variable, and we call this init() function in the constructor for Robot, aka Robot().
-
-```
-// Constants/CONAVATOR.hpp - we like to keep all constant (known) values in a Constants folder under include/
-#pragma once
-
-#include <ctre/phoenix6/TalonFX.hpp>
-namesapce CONAVATOR // Namespaces dedicated to constants are all caps
-{
-    constexpr auto CAN_ID = 7;
-    constexpr auto CAN_BUS = "Raptor"; // Name of CANivore
-    ...
-}
-
-// Conavator.hpp
-#pragma once
-
-#include "Constants/CONAVATOR.hpp"
-
-namespace Conavator
-{
-    void init();
-    ...
-}
-
-
-// Conavator.cpp
-#include "Conavator.hpp"
-
-static std::unique_ptr<ctre::phoenix6::hardware::TalonFX> wheelie;
-
-using namespace CONAVATOR;
-
-void Conavator::init()
-{
-    wheelie = std::make_unique<ctre::phoenix6::hardware::TalonFX>(CAN_ID, CAN_BUS);
-    ...
-}
-
-// Robot.cpp
-#include "Conavator.hpp"
-
-Robot::Robot()
-{
-    Conavator::init();
-    ...
-}
-
 ```
 
 ### Configuring TalonFX
