@@ -101,15 +101,15 @@ CTRE's [guide](https://pro.docs.ctr-electronics.com/en/stable/docs/api-reference
 
 **The encoder in TalonFXs (and other devices) records the number of rotations the motor has seen since boot.**
 
-For example, the line `talonfx.GetPosition().GetValue()` will return a units::turn_t variable, which is the number of rotations of the motor. If you spun the motor twice, this number would be 2_tr (2 rotations).
+> For example, the line `talonfx.GetPosition().GetValue()` will return a units::turn_t variable, which is the number of rotations of the motor. If you spun the motor twice, this number would be 2_tr (2 rotations).
 
-Similarly, the line `talonfx.GetVelocity().GetValue()` will return a units::turns_per_second_t variable, which is the number of rotations per second of the motor. If you spun the motor three times in one second, the value would be 3.
+> Similarly, the line `talonfx.GetVelocity().GetValue()` will return a units::turns_per_second_t variable, which is the number of rotations per second of the motor. If you spun the motor three times in one second, the value would be 3.
 
 **However, typically this number is not very useful to us in the context of robotic systems.**
 
-For example, it would be much more helpful for the driving motors to return a Velocity representing the speed of the wheel, or the arm motors to return a Position representing the postiion of the arm in degrees. 
+> It would be much more helpful for the driving motors to return a Velocity representing the speed of the wheel, or the arm motors to return a Position representing the postiion of the arm in degrees. 
 
-Also, the same logic applies when controlling motors. It is much easier to tell a driving motor to go to 5 f/s than having to calcualate the motor speed each time you wanted to change speed.
+> Also, the same logic applies when controlling motors. It is much easier to tell a driving motor to go to 5 f/s than having to calcualate the motor speed each time you wanted to change speed.
 
 Luckily, the Phoenix library provides us with a way to do just that: Conversion Ratios. 
 
@@ -132,8 +132,14 @@ Now, if you spin the motor 27 times, or the final system 1 time, the reported po
 
 For a drivetrain system, it might be more helpful to represent position/velocity in terms of meters/feet instead of rotations.
 
-For example:
-```
+The following formula relates length (in meters or whatever units you choose) and rotations
+![](https://github.com/TEAM1771/Crash-Course/blob/master/resources/meters-rotations.png)
+
+> So, for a drivetrain system with a radius of 2_in (diameter of 4_in) and a gear ratio of 10, our conversion ratio would be 10 / (4pi)
+> (This would return a position and velocity in inches/second.)
+
+> Alternatively, we could convert the radius and diameter to meters, and then use the same formula to find a conversion ratio with meters.
+> Diamater of 0.1016_m, conversion ratio is 10 / (.1016 * pi)
 
 
 ## Running TalonFX
