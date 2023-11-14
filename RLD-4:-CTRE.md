@@ -26,9 +26,7 @@ The **CAN network name** can either be "rio" (a blank string defaults to "rio" a
 
 As an example:
 ```
-constexpr int CAN_ID = 3;
-
-ctre::phoenix6::motorcontrol::can::TalonFX talon_fx{CAN_ID, "rio"};
+ctre::phoenix6::hardware::TalonFX talon_fx{3, "rio"};
 ```
 
 ## Configuring TalonFX
@@ -153,7 +151,7 @@ using namespace ctre::phoenix6;
 
 controls::DutyCycleOut request{0.0};
 
-talon_fx.SetRequest(request);
+talon_fx.SetControl(request);
 ```
 
 For more examples, check out CTRE's [guide to “Open-Loop Control”](https://pro.docs.ctr-electronics.com/en/stable/docs/api-reference/api-usage/device-specific/talonfx/open-loop-requests.html).
