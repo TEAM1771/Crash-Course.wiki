@@ -144,10 +144,11 @@ for(int i = 0; i < 3; i++)
 ```
 
 The example above would output 0, 1, and then 2. 
+the for statement contains three statements within the parenthesis
+* The first statement contains code to only be run once, In this case creating the variable “i” as the iterator
+* The second statement contains the condition to be met to continue, When it doesn't pass the condition (i becomes 3), the code stops looping, and control flow resumes after the for loop.
+* The third statement contains code to be run after each loop, this example iterates “i” by adding 1 to it, but then checks to see if “i” is still < 3. 
 
-* The variable “i” is the iterator
-* Each time the loop runs, it iterates “i” by adding 1 to it, but then checks to see if “i” is still < 3. 
-* When it doesn't pass the condition (i becomes 3), the code stops looping, and control flow resumes after the for loop.
 
 ## WHILE
 
