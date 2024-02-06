@@ -137,7 +137,7 @@ If you're still confused, or just want to see more examples, check out these res
 * As long as the condition is met, the code inside the {} of a "for” loop is run.
 
 ```
-for(int i = 0; i++; i < 3)
+for(int i = 0; i < 3; i++)
 {
     std::cout << i;
 }
