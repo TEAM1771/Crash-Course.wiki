@@ -41,14 +41,14 @@ struct rejectState
 Now, what happens when we try to use the getRejectState() function? Sure, we could store the result as an instance of rejectState and then get the specific variables we need later:
 
 ```
-rejectState const target_state = targetRejectState();
-if (rejectState.reject)
+rejectState const target_state = getRejectState();
+if (target_state.reject)
     { ... }
-if (rejectState.reverse)
+if (target_state.reverse)
     { ... }
 ```
 
-But, what if we could get rid of that intermediate variable, rejectState?
+But, what if we could get rid of that intermediate variable, target_state?
 
 ## Structured bindings
 
