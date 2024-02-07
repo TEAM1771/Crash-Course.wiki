@@ -236,7 +236,7 @@ Normally, variables included into multiple C++ files with the same name would ca
 
 - `inline` is a keyword which (used to) hint to the compiler that it should replace where a variable is being used with its actual value, or a function call with the actual defintion of the function, but nowadays compilers are smart enough to determine this on their own. Instead, `inline` makes the compiler link all the instances of that variable, so that the variable maintains the same value between all the files that use it (changing the value in one file changes it in all the files).
 
-- `constexpr` variables are by default "inlined" into where they are used (the compiler replaces where the variable is being used with the actual value of the variable)
+- `constexpr` variables are by default "inlined" into where they are used (the compiler replaces where the variable is being used with the actual value of the variable)(the difference between constexpr and inline being that inline variables can be changed while constexpr are constant)
 
 ### Extra Resources
 For more resources on headers, check out [this awesome video](https://www.youtube.com/watch?v=9RJTQmK0YPI&list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb&index=10), [Microsoft Docs](https://docs.microsoft.com/en-us/cpp/cpp/header-files-cpp?view=msvc-170), or [Geeks4Geeks](https://www.geeksforgeeks.org/header-files-in-c-cpp-and-its-uses/)
