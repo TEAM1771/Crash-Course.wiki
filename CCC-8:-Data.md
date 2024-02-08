@@ -139,7 +139,7 @@ int main() {
     // Access and print array elements
     std::cout << "Temps: ";
     for (int i = 0; i < 4; i++) {
-        int temp = scores[i]; // Retrieves the data at index "i"
+        int temp = temps[i]; // Retrieves the data at index "i"
         std::cout << temp << " ";
         if (temp > 80)
             std::cout << "OVERHEATING!" << " ";
@@ -181,7 +181,7 @@ int main() {
     // Access and print array elements
     std::cout << "Temps: ";
     for (int i = 0; i < 4; i++) {
-        int temp = scores[i]; // Retrieves the data at index "i"
+        int temp = temps[i]; // Retrieves the data at index "i"
         std::cout << temp << " ";
         if (temp > 80)
             std::cout << "OVERHEATING!" << " ";
