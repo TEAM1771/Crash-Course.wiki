@@ -1,1 +1,1 @@
-.
+So far, we've explored the basics of writing **TimedRobot **code, **interacting **with robot hardware using vendor libraries, and **retrieving **user input data from controllers. 
