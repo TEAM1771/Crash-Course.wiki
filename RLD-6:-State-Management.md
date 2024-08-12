@@ -75,6 +75,8 @@ else
 }
 ```
 
+# State Variables
+
 A **state variable** is simply a way of recording the current or past state of the robot or its subsystems.
 
 For example, a state variable might indicate whether the robot has completed an action, which can be used to indicate that the next action should be run.
@@ -99,4 +101,52 @@ else ...
 ```
 
 However, state variables can quickly become a nightmare when trying to represent the complex states of a robot.
+
 ![image](https://github.com/user-attachments/assets/3a471b63-bfb1-495a-8c0d-66d6d37da7a8)
+
+Our 2023 code was a mess, precisely because there were so many checks and states to keep track of.
+
+# Beyond booleans
+
+Some of you might recognize the need for a more verbose variable type. Enums can be a perfect way to represent the multiple states of a robot or a subsystem!
+
+Let's pull out a new example from our 2024 robot, Toothless. When shooting a note into the speaker, the bot must wait for a number of "checks" to be passed, including that
+* the robot is holding a note
+* the robot should be facing towards the speaker (+- 3 degrees)
+* the arm should be aiming at the proper point (+- 0.5 degrees)
+* the shooter system should be spun up to the proper speed (+- 50 rpm)
+
+For the sake of example, let's say all of these events can only happen once the previous has finished (in reality these would happen simultaneously). 
+
+Let's take a look at a way of managing all these states with an enum
+
+```
+enum class STATE
+{
+    WAITING_FOR_NOTE,
+    NOTE_HELD,
+    FACING_SPEAKER,
+    ARM_AIMED,
+    SHOOTER_SPUNUP;
+}
+
+STATE current_state{}; // This variable will be updated as the robot progresses through its states.
+
+switch (current_state)
+{
+    case (STATE::WAITING_FOR_NOTE):
+        intake.run();
+        if (intake.noteDetected())
+            current_state = STATE::NOTE_HELD;
+        break;
+    case (STATE::NOTE_HELD):
+        drivetrain.faceSpeaker();
+        if (drivetrain.errorToSpeaker() < 3_deg))
+            current_state = STATE::FACING_SPEAKER;
+        break;
+    case (STATE::
+```
+
+
+
+
