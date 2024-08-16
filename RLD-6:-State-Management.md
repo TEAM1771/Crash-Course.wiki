@@ -191,9 +191,17 @@ Climbers
 * IDLE_POS
 * UP_POS
 
+Each subsystem would manage its own behavior, based on its state
 
+Then the overall robot states might look like
+* AWAITING_NOTE
+* NOTE_HELD
+* SPEAKER_SHOOTING
+* AMPING
+* TRAPPING
 
+And then a class, typically called a State Machine, would handle the transitions between these states and based on feedback from each system
 
-
+We'll cover a lot more on how this can be implemented in practice in the next section
 
 
