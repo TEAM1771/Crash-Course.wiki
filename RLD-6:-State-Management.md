@@ -113,7 +113,7 @@ Some of you might recognize the need for a more verbose variable type. Enums can
 Let's pull out a new example from our 2024 robot, Toothless. When shooting a note into the speaker, the bot must wait for a number of "checks" to be passed, including that
 * the robot is holding a note
 * the robot should be facing towards the speaker (+- 3 degrees)
-* the arm should be aiming at the proper point (+- 0.5 degrees)
+* the pivot should be aiming at the proper point (+- 0.5 degrees)
 * the shooter system should be spun up to the proper speed (+- 50 rpm)
 
 For the sake of example, let's say all of these events can only happen once the previous has finished (in reality these would happen simultaneously). 
@@ -126,7 +126,7 @@ enum class STATE
     WAITING_FOR_NOTE,
     NOTE_HELD,
     FACING_SPEAKER,
-    ARM_AIMED,
+    PIVOT_AIMED,
     SHOOTER_SPUNUP;
 }
 
@@ -144,8 +144,25 @@ switch (current_state)
         if (drivetrain.errorToSpeaker() < 3_deg))
             current_state = STATE::FACING_SPEAKER;
         break;
-    case (STATE::
+    case (STATE::FACING_SPEAKER):
+        pivot.aim();
+        if (pivot.aimingError() < 0.5_deg))
+            current_state = STATE::PIVOT_AIMED;
+        break;
+    case (STATE::PIVOT_AIMED):
+        speaker.spinup();
+        if (speaker.spunUp())
+            current_state = STATE::SHOOTER_SPUNUP;
+        break;
+    case (STATE::SHOOTER_SPUNUP):
+        intake.shoot();
+        if (intake.shotTimerElapsed())
+            current_state = STATE::WAITING_FOR_NOTE;
+        break;
+}
 ```
+
+
 
 
 
