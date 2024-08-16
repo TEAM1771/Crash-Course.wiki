@@ -167,26 +167,29 @@ In our case, we do this by having each system manage its own state, and then hav
 
 This is best seen with more examples, so here's a few subsystems on our 2024 robot and what states they would have
 
-* Intake
-* * OFF
-* * INTAKING
-* * INDEXING
-* * HOLDING NOTE
-* * EJECTING NOTE
-* * SHOOTING NOTE
-* Shooter
-* * OFF
-* * IDLE
-* * SPUNUP
-* Pivot
-* * INTAKING
-* * AIM_SPEAKER
-* * AMP
-* * TRAP
-* Climbers
-* * ZEROING
-* * IDLE_POS
-* * UP_POS
+Intake
+* OFF
+* INTAKING
+* INDEXING
+* HOLDING NOTE
+* EJECTING NOTE
+* SHOOTING NOTE
+
+Shooter
+* OFF
+* IDLE
+* SPUNUP
+
+Pivot
+* INTAKING
+* AIM_SPEAKER
+* AMP
+* TRAP
+
+Climbers
+* ZEROING
+* IDLE_POS
+* UP_POS
 
 
 
