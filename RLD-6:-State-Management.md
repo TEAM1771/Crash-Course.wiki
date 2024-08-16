@@ -165,6 +165,30 @@ switch (current_state)
 The "best practice" now used by the majority of top teams is tiered state management. This is an example of very commonly mentioned programming concepts called encapsulation and abstraction, which basically seeks to minimize the complexity of code by ensuring each system manages all that it can by itself.
 In our case, we do this by having each system manage its own state, and then having an overarching "robot state" that informs each system on what to do.
 
+This is best seen with more examples, so here's a few subsystems on our 2024 robot and what states they would have
+
+* Intake
+* * OFF
+* * INTAKING
+* * INDEXING
+* * HOLDING NOTE
+* * EJECTING NOTE
+* * SHOOTING NOTE
+* Shooter
+* * OFF
+* * IDLE
+* * SPUNUP
+* Pivot
+* * INTAKING
+* * AIM_SPEAKER
+* * AMP
+* * TRAP
+* Climbers
+* * ZEROING
+* * IDLE_POS
+* * UP_POS
+
+
 
 
 
