@@ -202,6 +202,6 @@ Then the overall robot states might look like
 
 And then a class, typically called a State Machine, would handle the transitions between these states and based on feedback from each system
 
-We'll cover a lot more on how this can be implemented in practice in the next section
+There are many ways to actually going about implementing state management, but we'll cover the team's preferred practice in the next section.
 
 
