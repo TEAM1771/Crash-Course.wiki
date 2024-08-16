@@ -162,6 +162,9 @@ switch (current_state)
 }
 ```
 
+The "best practice" now used by the majority of top teams is tiered state management. This is an example of very commonly mentioned programming concepts called encapsulation and abstraction, which basically seeks to minimize the complexity of code by ensuring each system manages all that it can by itself.
+In our case, we do this by having each system manage its own state, and then having an overarching "robot state" that informs each system on what to do.
+
 
 
 
