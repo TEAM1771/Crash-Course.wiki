@@ -10,9 +10,9 @@ To use the library in code, you still need one more step. In each file you use i
 
 Where `device` can be TalonFX, CANcoder, etc.
 
-# TalonFX (controls Falcon motors)
+# TalonFX (controls Falcon/Kraken motors)
 
-**TalonFX** refers to the integrated motor controller found on Falcon motors.
+**TalonFX** refers to the integrated motor controller found on Falcon and Kraken motors.
 
 ## Connecting (initalizing variable in code)
 
