@@ -35,7 +35,7 @@ This is more generally called [declarative programming](https://docs.wpilib.org/
 For a more detailed explanation, please read through the [wpilib docs](https://docs.wpilib.org/en/stable/docs/software/commandbased/what-is-command-based.html), but I'll provide a brief overview of the main concepts here.
 
 ## Subsystems
-**Subsystems **represent individually-controlled groups of robot hardware (think sensors, motor controllers, pneumatics, etc.) which operate together. Logic and code specific only to runnings of a specific system can then be abstracted, or hidden from the rest of the code to reduce code complexity. Additionally, subsystems can only process one command at a time. This prevents a situation where two conflicting commands try to control the same physical hardware. 
+**Subsystems** represent individually-controlled groups of robot hardware (think sensors, motor controllers, pneumatics, etc.) which operate together. Logic and code specific only to runnings of a specific system can then be abstracted, or hidden from the rest of the code to reduce code complexity. Additionally, subsystems can only process one command at a time. This prevents a situation where two conflicting commands try to control the same physical hardware. 
 
 An example of a subsystem would be an intake, including a few motor controllers (that raise/lower the intake and run its rollers) and a beam-break sensor that detects game pieces. 
 
