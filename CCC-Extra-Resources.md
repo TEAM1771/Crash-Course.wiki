@@ -1,6 +1,8 @@
 **If you find the "crash course" style isn't working for you, check out these resources:**
 
-- We **highly recommend** the [C++ playlist](https://www.youtube.com/playlist?list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb) from "The Cherno" on YouTube.  The series is quite long, so choose the tutorials that are most relevant, such as those on variables, functions, loops, control flow, pointers, etc (you can skip tutorials about Visual Studio unless you want to set that up to practice C++ on your own time).
+- We **highly recommend** the [C++ playlist](https://www.youtube.com/playlist?list=PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb) from "The Cherno" on YouTube.  The series is quite long, so choose the tutorials that are most relevant, such as those on variables, functions, loops, control flow, pointers, etc (you can skip tutorials about Visual Studio unless you want to set that up to practice C++ on your own time).'
+
+- [Harvard's CS50](https://cs50.harvard.edu/x/2024/): Fairly long but engaging lectures for the basics of thinking like a programmer and using C (the base of C++). Also offers practice problems. You can also go through the course on [edx](https://www.edx.org/learn/computer-science/harvard-university-cs50-s-introduction-to-computer-science) for a certificate to put on your resume!
 
 - [Sololearn](https://www.sololearn.com/learning/1051): Perfect for those who like **short** lessons and assignments given
 
