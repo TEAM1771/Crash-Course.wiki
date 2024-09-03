@@ -23,3 +23,5 @@
 - [Microsoft Documentation](docs.microsoft.com/en-us/cpp/cpp) (a good blend of information, but isn't too difficult to understand)
 
 - A quick google search usually returns multiple of the above, but if you search with a specific question or issues, you'll probably find plenty of solutions on Stack Overflow or Reddit
+
+## Finally, we more than welcome any and all questions, just shoot us a message on the team slack, or if you aren't a member, send us an email at programming@team1771.com!
