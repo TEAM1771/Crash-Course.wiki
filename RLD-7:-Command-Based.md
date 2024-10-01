@@ -39,6 +39,8 @@ For a more detailed explanation, please read through the [wpilib docs](https://d
 
 An example of a subsystem would be an intake, including a few motor controllers (that raise/lower the intake and run its rollers) and a beam-break sensor that detects game pieces. 
 
+For more on subsystems (including some WPILIB examples), check [this](https://docs.wpilib.org/en/stable/docs/software/commandbased/subsystems.html) out.
+
 ## Commands
 
 As mentioned, **Commands** represent actions the robot can take. Commands can _require_ subsystems, and two commands _requiring_ the same system cannot be run concurrently. Commands are powerful in that they can be chained, stacked, etc together to create complex compositions controlling entire robots. As an example, for our 2024 robot, Toothless, the command `aimPivotSpinupAndShoot` would aim the pivot, spinup the shooter wheels, and request that the intake feed the note into the shooter _once_ the pivot and shooter hit tolerance. 
@@ -47,7 +49,7 @@ Commands are only run when they are _scheduled_, either manually or by a _trigge
 
 [The Command Scheduler](https://docs.wpilib.org/en/stable/docs/software/commandbased/command-scheduler.html) checks for commands to run and executes their actions, all while ensuring no commands are using the same system.
 
-For more on commands, please check out wpilib's [command](https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html) and [command composition](https://docs.wpilib.org/en/stable/docs/software/commandbased/command-compositions.html) articles. For subsystems, go [here](https://docs.wpilib.org/en/stable/docs/software/commandbased/subsystems.html).
+For more on commands, please check out wpilib's [command](https://docs.wpilib.org/en/stable/docs/software/commandbased/commands.html) and [command composition](https://docs.wpilib.org/en/stable/docs/software/commandbased/command-compositions.html) articles. 
 
 ![image](https://github.com/user-attachments/assets/fc9feeb0-0221-4bdc-beb1-b3ce777cb264)
 
